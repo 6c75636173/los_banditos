@@ -15,11 +15,11 @@
 <meta name="description" content="La page demandée est introuvable — retour au catalogue de Los Banditos.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta name="theme-color" content="#efe4c9">
+<meta name="theme-color" content="#0e0c09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('maison-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -51,17 +51,17 @@
   <p><a class="legal-btn" href="index.html">Retour au catalogue</a></p>
 </main>
 
-<script>try{if(localStorage.getItem('maison-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}
+<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}
 (function(){
   var t = document.getElementById('themeToggle');
   if(!t) return;
   var root = document.documentElement;
-  var sync = function(){ t.textContent = root.getAttribute('data-theme') === 'dark' ? '☀' : '☾'; };
+  var sync = function(){ t.textContent = root.getAttribute('data-theme') === 'light' ? '☾' : '☀'; };
   sync();
   t.addEventListener('click', function(){
-    var toDark = root.getAttribute('data-theme') !== 'dark';
-    if(toDark) root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
-    try{ localStorage.setItem('maison-theme', toDark ? 'dark' : 'light'); }catch(e){}
+    var toLight = root.getAttribute('data-theme') !== 'light';
+    if(toLight) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
+    try{ localStorage.setItem('maison-theme', toLight ? 'light' : 'dark'); }catch(e){}
     sync();
   });
 })();</script>

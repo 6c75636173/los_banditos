@@ -119,7 +119,6 @@ function plateCard(it, c){
         <span class="price">${fmt(it.price)}</span>
         <span class="badge ${it.stock}">${stockLabel[it.stock]}</span>
       </div>
-      <button class="add-btn" data-id="${it.id}">Ajouter au bon</button>
     </article>`;
 }
 
@@ -256,266 +255,22 @@ function renderPlates(){
     </figure>`).join('');
 }
 
-/* ---------- Panier ----------
-   Le registre est conservé dans localStorage : il survit à la fermeture de
-   l'onglet, afin que le joueur-acheteur puisse présenter son bon de commande
-   à la Maison (qui remet le ticket de caisse) même après avoir rechargé. */
-const cartStorageKey = 'los-banditos-cart';
-let cart;
-try { cart = JSON.parse(localStorage.getItem(cartStorageKey) || '{}') || {}; }
-catch(e){ cart = {}; }
-const saveCart = () => { try{ localStorage.setItem(cartStorageKey, JSON.stringify(cart)); }catch(e){} };
-
-if(main) main.addEventListener('click', e => {
-  const btn = e.target.closest('.add-btn');
-  if(!btn) return;
-  cart[btn.dataset.id] = (cart[btn.dataset.id] || 0) + 1;
-  saveCart();
-  renderCart();
-  btn.textContent = 'Ajouté au bon ✓';
-  setTimeout(() => { btn.textContent = 'Ajouter au bon'; }, 800);
-});
-
-function renderCart(){
-  const body = document.getElementById('drawerBody');
-  const ids = Object.keys(cart).filter(id => ITEMS.some(i => i.id == id));
-  document.getElementById('cartCount').textContent = ids.reduce((s,id) => s + cart[id], 0);
-  if(!ids.length){
-    body.innerHTML = '<p class="empty-note">Le registre est vide. Sélectionnez un article dans le catalogue.</p>';
-    document.getElementById('totalPrice').textContent = '0 $';
-    return;
-  }
-  let total = 0;
-  body.innerHTML = ids.map(id => {
-    const it = ITEMS.find(i => i.id == id);
-    total += it.price * cart[id];
-    return `<div class="cart-item">
-      <div class="ci-info">
-        <div class="ci-name">${it.name}</div>
-        <div class="ci-meta">Réf. ${it.ref} · ${fmt(it.price)} l'unité</div>
-      </div>
-      <div class="ci-qty">
-        <button class="ci-step" data-id="${id}" data-delta="-1" aria-label="Diminuer la quantité de ${it.name}">−</button>
-        <span class="ci-count" aria-live="polite">${cart[id]}</span>
-        <button class="ci-step" data-id="${id}" data-delta="1" aria-label="Augmenter la quantité de ${it.name}">+</button>
-      </div>
-      <div class="ci-line">${fmt(it.price * cart[id])}</div>
-      <button class="ci-remove" data-id="${id}" aria-label="Retirer ${it.name} du registre">retirer</button>
-    </div>`;
-  }).join('');
-  document.getElementById('totalPrice').textContent = fmt(total);
-}
-document.getElementById('drawerBody').addEventListener('click', e => {
-  const step = e.target.closest('.ci-step');
-  if(step){
-    const id = step.dataset.id;
-    cart[id] = (cart[id] || 0) + Number(step.dataset.delta);
-    if(cart[id] <= 0) delete cart[id];
-    saveCart();
-    renderCart();
-    return;
-  }
-  const b = e.target.closest('.ci-remove');
-  if(!b) return;
-  delete cart[b.dataset.id];
-  saveCart();
-  renderCart();
-});
-
-const overlay = document.getElementById('overlay'), drawer = document.getElementById('drawer');
-const openD = () => { overlay.classList.add('open'); drawer.classList.add('open'); };
-const closeD = () => { overlay.classList.remove('open'); drawer.classList.remove('open'); };
-document.getElementById('openCart').addEventListener('click', openD);
-document.getElementById('closeCart').addEventListener('click', closeD);
-overlay.addEventListener('click', closeD);
-
-/* ---------- Thème clair / sombre ---------- */
+/* ---------- Thème clair / sombre ----------
+   Le site est sombre par défaut (« vitrine ») ; data-theme="light" rétablit
+   la variante claire. Le choix est mémorisé dans localStorage. */
 const root = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
 function syncThemeBtn(){
-  if(themeToggle) themeToggle.textContent = root.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+  if(themeToggle) themeToggle.textContent = root.getAttribute('data-theme') === 'light' ? '☾' : '☀';
 }
 if(themeToggle){
   syncThemeBtn();
   themeToggle.addEventListener('click', () => {
-    const toDark = root.getAttribute('data-theme') !== 'dark';
-    if(toDark) root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
-    try{ localStorage.setItem('maison-theme', toDark ? 'dark' : 'light'); }catch(e){}
+    const toLight = root.getAttribute('data-theme') !== 'light';
+    if(toLight) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
+    try{ localStorage.setItem('maison-theme', toLight ? 'light' : 'dark'); }catch(e){}
     syncThemeBtn();
   });
 }
 
-/* ---------- Envoi des bons de commande (Google Apps Script → Google Sheet) ----------
-   Collez entre les guillemets l'URL « /exec » de votre application web Apps Script
-   (voir la procédure : Apps Script → Déployer → Application web).
-   Laisser vide désactive l'envoi : le site continue de fonctionner normalement
-   (ticket PNG + panier conservé localement). */
-const ORDER_ENDPOINT = '';
-
-/* Envoie le bon au service externe. On utilise mode:'no-cors' + un corps
-   text/plain : c'est un envoi « simple », sans contrôle CORS. La réponse étant
-   masquée par le navigateur, on ne peut pas confirmer la réception depuis la page. */
-function sendOrder(){
-  if(!ORDER_ENDPOINT) return Promise.resolve(false);
-  const ids = Object.keys(cart).filter(id => ITEMS.some(i => i.id == id));
-  if(!ids.length) return Promise.resolve(false);
-
-  const detail = ids.map(id => {
-    const it = ITEMS.find(i => i.id == id);
-    return `${it.name} (Réf. ${it.ref}) x${cart[id]} — ${fmt(it.price * cart[id])}`;
-  }).join('\n');
-
-  const payload = {
-    count: ids.reduce((s,id) => s + cart[id], 0),
-    total: ids.reduce((s,id) => s + ITEMS.find(i => i.id == id).price * cart[id], 0),
-    detail
-  };
-
-  return fetch(ORDER_ENDPOINT, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    keepalive: true,
-    body: JSON.stringify(payload)
-  }).then(() => true).catch(() => false);
-}
-
-/* ---------- Ticket de caisse (PNG, à partir du gabarit « End of Catalog ») ---------- */
-const TICKET_IMG = new Image();
-TICKET_IMG.src = assetPrefix + 'End of Catalog.png';
-const ticketReady = new Promise(res => {
-  if(TICKET_IMG.complete && TICKET_IMG.naturalWidth) res(true);
-  else { TICKET_IMG.onload = () => res(true); TICKET_IMG.onerror = () => res(false); }
-});
-
-function clipText(g, text, maxW){
-  if(g.measureText(text).width <= maxW) return text;
-  let t = text;
-  while(t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1);
-  return t + '…';
-}
-
-/* Dessine le ticket rempli sur un canvas et le renvoie (ou null en cas d'échec) */
-function buildTicketCanvas(){
-  const img = TICKET_IMG;
-  if(!(img.complete && img.naturalWidth)) return null;
-  const W = img.naturalWidth, H = img.naturalHeight;
-  const cv = document.createElement('canvas');
-  cv.width = W; cv.height = H;
-  const g = cv.getContext('2d');
-
-  /* papier + gabarit imprimé */
-  g.fillStyle = '#fcfbf7';
-  g.fillRect(0, 0, W, H);
-  g.drawImage(img, 0, 0, W, H);
-
-  const ink    = '#1d1a16';
-  const leftX  = W * 0.046;   /* bord gauche (aligné sur les filets) */
-  const moneyX = W * 0.786;   /* colonne des montants, juste avant le filet vertical */
-  const qtyX   = W * 0.952;   /* colonne QUANTITY, alignée à droite */
-  const topY   = H * 0.142;   /* sous le filet d'en-tête */
-  const botY   = H * 0.884;   /* au-dessus du filet du bas */
-
-  const rows = Object.keys(cart).map(id => {
-    const it = ITEMS.find(i => i.id == id);
-    return { name: it.name, ref: it.ref, price: it.price, qty: cart[id], total: it.price * cart[id] };
-  });
-
-  /* intitulé de la colonne de gauche, aligné sur « QUANTITY » */
-  g.fillStyle = ink;
-  g.textAlign = 'left';
-  g.textBaseline = 'alphabetic';
-  g.font = `700 ${Math.round(H * 0.018)}px "Helvetica Neue", Arial, sans-serif`;
-  g.fillText('ARTICLE', leftX, H * 0.117);
-
-  /* lignes d'articles : désignation + réf. + prix unitaire, montant, quantité */
-  const n = Math.max(rows.length, 1);
-  const rowH = Math.min(H * 0.050, (botY - topY) / n);
-  const fs = Math.max(12, Math.min(Math.round(H * 0.019), Math.round(rowH * 0.60)));
-  g.font = `${fs}px "Courier New", monospace`;
-  const gap = Math.round(W * 0.012);   /* respiration entre les colonnes de texte */
-  rows.forEach((r, i) => {
-    const y = topY + rowH * (i + 0.72);
-    const amount = fmt(r.total);
-    g.textAlign = 'left';
-    /* la désignation ne doit jamais empiéter sur la colonne des montants */
-    const labelMax = moneyX - leftX - gap - g.measureText(amount).width - gap;
-    g.fillText(clipText(g, `${r.name}  ·  Réf. ${r.ref}  ·  ${fmt(r.price)} l'unité`, labelMax), leftX, y);
-    g.textAlign = 'right';
-    g.fillText(amount, moneyX, y);
-    g.fillText(String(r.qty), qtyX, y);
-  });
-
-  /* TOTAL : sur la ligne du libellé imprimé, à gauche du filet vertical */
-  const grand = rows.reduce((s, r) => s + r.total, 0);
-  g.font = `700 ${Math.round(H * 0.024)}px "Courier New", monospace`;
-  g.textAlign = 'right';
-  g.fillText(fmt(grand), moneyX, H * 0.922);
-
-  /* mention de la Maison, dans le bandeau du bas */
-  const today = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
-  g.textAlign = 'left';
-  g.font = `${Math.round(H * 0.015)}px "Courier New", monospace`;
-  g.fillText(`Los Banditos — le ${today}`, leftX, H * 0.966);
-
-  return cv;
-}
-
-/* Génère le PNG et déclenche son téléchargement.
-   On passe par un Blob (URL.createObjectURL) plutôt qu'une URL « data: »,
-   nettement plus fiable pour le téléchargement d'un canvas. */
-function downloadTicket(){
-  const cv = buildTicketCanvas();
-  if(!cv) return Promise.resolve(false);
-
-  const d = new Date();
-  const pad = v => String(v).padStart(2, '0');
-  const name = `Los-Banditos-ticket-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.png`;
-
-  const save = blob => {
-    let url, revoke = false;
-    if(blob){ url = URL.createObjectURL(blob); revoke = true; }
-    else { try { url = cv.toDataURL('image/png'); } catch(e){ return false; } }
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.rel = 'noopener';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    if(revoke) setTimeout(() => URL.revokeObjectURL(url), 4000);
-    return true;
-  };
-
-  if(cv.toBlob){
-    return new Promise(res => cv.toBlob(b => res(save(b)), 'image/png'));
-  }
-  /* Repli pour les navigateurs sans canvas.toBlob */
-  return Promise.resolve(save(null));
-}
-
-document.getElementById('orderBtn').addEventListener('click', async () => {
-  if(!Object.keys(cart).length) return;
-
-  /* transmission silencieuse du bon à la Maison (si un service est configuré) */
-  sendOrder();
-
-  /* édition du ticket de caisse à partir du gabarit */
-  await ticketReady;
-  const ticketOk = await downloadTicket();
-
-  const stamp = document.getElementById('stamp');
-  stamp.classList.add('show');
-  setTimeout(() => {
-    stamp.classList.remove('show');
-    Object.keys(cart).forEach(k => delete cart[k]);
-    saveCart();
-    renderCart();
-    const note = document.querySelector('#drawerBody .empty-note');
-    if(note) note.textContent = ticketOk
-      ? 'Commande enregistrée — votre ticket de caisse (PNG) a été téléchargé.'
-      : 'Commande enregistrée.';
-  }, 1600);
-});
-
-renderTiles(); renderCatalogue(); renderPlates(); renderCart();
+renderTiles(); renderCatalogue(); renderPlates();

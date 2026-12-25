@@ -6,7 +6,7 @@
 <title>Los Banditos — Munitions</title>
 <meta name="description" content="Rayon des munitions de Los Banditos (catalogue 1977) : toutes les charges, en boîte ou au baril — références, prix et disponibilités.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<meta name="theme-color" content="#efe4c9">
+<meta name="theme-color" content="#0e0c09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Los Banditos">
 <meta property="og:locale" content="fr_FR">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('maison-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-category="munition">
@@ -44,7 +44,6 @@
       <a href="../index.html#maison">La Maison</a>
     </nav>
     <button class="theme-btn" id="themeToggle" aria-label="Thème clair / sombre" title="Thème clair / sombre">☾</button>
-    <button class="cart-btn" id="openCart">Bon de commande <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
@@ -88,26 +87,6 @@
     <a class="legal-btn" href="../cgu.html">Conditions générales d'utilisation</a>
   </div>
 </footer>
-
-<div class="overlay" id="overlay"></div>
-<div class="drawer" id="drawer">
-  <div class="drawer-head">
-    <div>
-      <h2>Bon de commande</h2>
-      <p class="eyebrow">Los Banditos</p>
-    </div>
-    <button class="drawer-close" id="closeCart" aria-label="Fermer">&times;</button>
-  </div>
-  <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot">
-    <div class="total-row"><span>Total estimé</span><span id="totalPrice">0 $</span></div>
-    <button class="order-btn" id="orderBtn">
-      Passer la commande
-      <span class="stamp" id="stamp">Commande enregistrée</span>
-    </button>
-  </div>
-</div>
-
 <script src="../js/app.js" defer></script>
 </body>
 </html>
