@@ -260,7 +260,7 @@ function renderPlates(){
    Le registre est conservé dans localStorage : il survit à la fermeture de
    l'onglet, afin que le joueur-acheteur puisse présenter son bon de commande
    à la Maison (qui remet le ticket de caisse) même après avoir rechargé. */
-const cartStorageKey = 'maison-castellane-cart';
+const cartStorageKey = 'los-banditos-cart';
 let cart;
 try { cart = JSON.parse(localStorage.getItem(cartStorageKey) || '{}') || {}; }
 catch(e){ cart = {}; }
@@ -456,7 +456,7 @@ function buildTicketCanvas(){
   const today = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
   g.textAlign = 'left';
   g.font = `${Math.round(H * 0.015)}px "Courier New", monospace`;
-  g.fillText(`Maison Castellane & Fils — le ${today}`, leftX, H * 0.966);
+  g.fillText(`Los Banditos — le ${today}`, leftX, H * 0.966);
 
   return cv;
 }
@@ -470,7 +470,7 @@ function downloadTicket(){
 
   const d = new Date();
   const pad = v => String(v).padStart(2, '0');
-  const name = `Maison-Castellane-ticket-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.png`;
+  const name = `Los-Banditos-ticket-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.png`;
 
   const save = blob => {
     let url, revoke = false;
