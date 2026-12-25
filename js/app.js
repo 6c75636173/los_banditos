@@ -345,6 +345,41 @@ if(themeToggle){
   });
 }
 
+/* ---------- Envoi des bons de commande (Google Apps Script → Google Sheet) ----------
+   Collez entre les guillemets l'URL « /exec » de votre application web Apps Script
+   (voir la procédure : Apps Script → Déployer → Application web).
+   Laisser vide désactive l'envoi : le site continue de fonctionner normalement
+   (ticket PNG + panier conservé localement). */
+const ORDER_ENDPOINT = '';
+
+/* Envoie le bon au service externe. On utilise mode:'no-cors' + un corps
+   text/plain : c'est un envoi « simple », sans contrôle CORS. La réponse étant
+   masquée par le navigateur, on ne peut pas confirmer la réception depuis la page. */
+function sendOrder(){
+  if(!ORDER_ENDPOINT) return Promise.resolve(false);
+  const ids = Object.keys(cart).filter(id => ITEMS.some(i => i.id == id));
+  if(!ids.length) return Promise.resolve(false);
+
+  const detail = ids.map(id => {
+    const it = ITEMS.find(i => i.id == id);
+    return `${it.name} (Réf. ${it.ref}) x${cart[id]} — ${fmt(it.price * cart[id])}`;
+  }).join('\n');
+
+  const payload = {
+    count: ids.reduce((s,id) => s + cart[id], 0),
+    total: ids.reduce((s,id) => s + ITEMS.find(i => i.id == id).price * cart[id], 0),
+    detail
+  };
+
+  return fetch(ORDER_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    keepalive: true,
+    body: JSON.stringify(payload)
+  }).then(() => true).catch(() => false);
+}
+
 /* ---------- Ticket de caisse (PNG, à partir du gabarit « End of Catalog ») ---------- */
 const TICKET_IMG = new Image();
 TICKET_IMG.src = assetPrefix + 'End of Catalog.png';
@@ -376,49 +411,52 @@ function buildTicketCanvas(){
 
   const ink    = '#1d1a16';
   const leftX  = W * 0.046;   /* bord gauche (aligné sur les filets) */
-  const moneyX = W * 0.735;   /* colonne des montants, avant le filet vertical */
+  const moneyX = W * 0.786;   /* colonne des montants, juste avant le filet vertical */
   const qtyX   = W * 0.952;   /* colonne QUANTITY, alignée à droite */
-  const topY   = H * 0.155;
-  const botY   = H * 0.855;
+  const topY   = H * 0.142;   /* sous le filet d'en-tête */
+  const botY   = H * 0.884;   /* au-dessus du filet du bas */
 
   const rows = Object.keys(cart).map(id => {
     const it = ITEMS.find(i => i.id == id);
     return { name: it.name, ref: it.ref, price: it.price, qty: cart[id], total: it.price * cart[id] };
   });
 
-  /* intitulé de la colonne de gauche, aligné avec « QUANTITY » */
+  /* intitulé de la colonne de gauche, aligné sur « QUANTITY » */
   g.fillStyle = ink;
   g.textAlign = 'left';
   g.textBaseline = 'alphabetic';
-  g.font = `700 ${Math.round(H * 0.017)}px "Helvetica Neue", Arial, sans-serif`;
-  g.fillText('ARTICLE', leftX, H * 0.100);
+  g.font = `700 ${Math.round(H * 0.018)}px "Helvetica Neue", Arial, sans-serif`;
+  g.fillText('ARTICLE', leftX, H * 0.117);
 
-  /* lignes d'articles : désignation + réf., montant, quantité */
+  /* lignes d'articles : désignation + réf. + prix unitaire, montant, quantité */
   const n = Math.max(rows.length, 1);
   const rowH = Math.min(H * 0.050, (botY - topY) / n);
-  const fs = Math.max(12, Math.min(Math.round(H * 0.020), Math.round(rowH * 0.62)));
+  const fs = Math.max(12, Math.min(Math.round(H * 0.019), Math.round(rowH * 0.60)));
   g.font = `${fs}px "Courier New", monospace`;
+  const gap = Math.round(W * 0.012);   /* respiration entre les colonnes de texte */
   rows.forEach((r, i) => {
     const y = topY + rowH * (i + 0.72);
+    const amount = fmt(r.total);
     g.textAlign = 'left';
-    /* désignation · référence · prix unitaire */
-    g.fillText(clipText(g, `${r.name}  ·  Réf. ${r.ref}  ·  ${fmt(r.price)} l'unité`, moneyX - leftX - 10), leftX, y);
+    /* la désignation ne doit jamais empiéter sur la colonne des montants */
+    const labelMax = moneyX - leftX - gap - g.measureText(amount).width - gap;
+    g.fillText(clipText(g, `${r.name}  ·  Réf. ${r.ref}  ·  ${fmt(r.price)} l'unité`, labelMax), leftX, y);
     g.textAlign = 'right';
-    g.fillText(fmt(r.total), moneyX, y);
+    g.fillText(amount, moneyX, y);
     g.fillText(String(r.qty), qtyX, y);
   });
 
-  /* TOTAL */
+  /* TOTAL : sur la ligne du libellé imprimé, à gauche du filet vertical */
   const grand = rows.reduce((s, r) => s + r.total, 0);
-  g.font = `700 ${Math.round(H * 0.026)}px "Courier New", monospace`;
+  g.font = `700 ${Math.round(H * 0.024)}px "Courier New", monospace`;
   g.textAlign = 'right';
-  g.fillText(fmt(grand), qtyX, H * 0.905);
+  g.fillText(fmt(grand), moneyX, H * 0.922);
 
-  /* mention de la Maison */
+  /* mention de la Maison, dans le bandeau du bas */
   const today = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
   g.textAlign = 'left';
   g.font = `${Math.round(H * 0.015)}px "Courier New", monospace`;
-  g.fillText(`Maison Castellane & Fils — le ${today}`, leftX, H * 0.938);
+  g.fillText(`Maison Castellane & Fils — le ${today}`, leftX, H * 0.966);
 
   return cv;
 }
@@ -458,6 +496,9 @@ function downloadTicket(){
 
 document.getElementById('orderBtn').addEventListener('click', async () => {
   if(!Object.keys(cart).length) return;
+
+  /* transmission silencieuse du bon à la Maison (si un service est configuré) */
+  sendOrder();
 
   /* édition du ticket de caisse à partir du gabarit */
   await ticketReady;
