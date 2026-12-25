@@ -1,0 +1,24 @@
+# --- Dépendances ---
+node_modules/
+
+# --- Journaux ---
+*.log
+npm-debug.log*
+
+# --- Fichiers système ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Éditeurs / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Outils locaux (Trae) ---
+.trae/
+.trae-html-share-packages/
+
+# --- Archives ---
+*.zip
