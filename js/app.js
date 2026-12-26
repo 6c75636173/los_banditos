@@ -148,6 +148,12 @@ function renderGrid(){
     : '<p class="empty-note">Aucun article ne correspond à votre recherche.</p>';
   const shown = document.getElementById('deptShown');
   if(shown) shown.textContent = list.length;
+  const live = document.getElementById('resultsLive');
+  if(live){
+    const total = CATS[current].items.length;
+    live.textContent = list.length + ' article' + (list.length > 1 ? 's' : '')
+      + ' affiché' + (list.length > 1 ? 's' : '') + ' sur ' + total + '.';
+  }
 }
 
 function renderCatalogue(){
@@ -191,6 +197,7 @@ function renderCatalogue(){
         </select>
       </label>
     </div>
+    <p class="sr-only" id="resultsLive" role="status" aria-live="polite"></p>
     <div class="grid" id="plateGrid"></div>
   </section>`;
 
@@ -303,6 +310,113 @@ function renderPlates(){
     </figure>`).join('');
 }
 
+/* ---------- Bandeau-réclame défilant (manchette) ---------- */
+const TICKER = [
+  "Le meilleur prix — sans marchandage",
+  "Livraison partout, en toute saison",
+  "Catalogue gratuit sur simple demande",
+  "Armes, habits, provisions & montures",
+  "Une sélection éprouvée, pièce par pièce",
+  "La route est longue — armez-vous en conséquence"
+];
+
+function renderTicker(){
+  const set = TICKER.map(t => `<span class="ticker-item">${t}</span><span class="ticker-dot" aria-hidden="true">✦</span>`).join('');
+  const el = document.createElement('div');
+  el.className = 'ticker';
+  el.setAttribute('role','marquee');
+  el.setAttribute('aria-label','Réclames de la Maison');
+  el.innerHTML = `<div class="ticker-track">
+      <span class="ticker-set">${set}</span>
+      <span class="ticker-set" aria-hidden="true">${set}</span>
+    </div>`;
+  document.body.insertBefore(el, document.body.firstChild);
+}
+
+/* ---------- Pièces à l'honneur (accueil) ---------- */
+const FEATURED = [
+  {cat:"assaut",  name:"SCAR-H SSR",        note:"L'arme d'épaule la plus demandée du comptoir, pour tenir la distance."},
+  {cat:"poing",   name:"Desert Eagle",      note:"Le pistolet de ceinture qu'on ne présente plus."},
+  {cat:"chevaux", name:"Turkoman",          note:"Une monture noble, vive à la course comme à l'ouvrage."},
+  {cat:"vetement",name:"Gilet pare-balles", note:"Solide, discret, taillé pour la route."}
+];
+
+function renderFeatured(){
+  const el = document.getElementById('featuredGrid');
+  if(!el) return;
+  el.innerHTML = FEATURED.map(f => {
+    const it = ITEMS.find(i => i.cat === f.cat && i.name === f.name);
+    const c = CATS[f.cat];
+    if(!it || !c) return '';
+    return `
+      <article class="plate">
+        <span class="plate-tag">Réf. ${it.ref}</span>
+        <div class="plate-art">${ICONS[c.icon]}</div>
+        <h3>${it.name}</h3>
+        <p class="plate-sub">${c.label}</p>
+        <p class="featured-note">${f.note}</p>
+        <div class="plate-foot">
+          <span class="price">${fmt(it.price)}</span>
+          <span class="badge ${it.stock}">${stockLabel[it.stock]}</span>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ---------- Visionneuse plein écran (gravures) ---------- */
+const lightbox = (function(){
+  const el = document.createElement('div');
+  el.className = 'lightbox';
+  el.id = 'lightbox';
+  el.setAttribute('role','dialog');
+  el.setAttribute('aria-modal','true');
+  el.setAttribute('aria-label','Gravure agrandie');
+  el.innerHTML = '<button class="lightbox-close" type="button" aria-label="Fermer la visionneuse">&times;</button>'
+    + '<figure class="lightbox-inner"><img class="lightbox-img" alt=""><figcaption class="lightbox-cap"></figcaption></figure>';
+  document.body.appendChild(el);
+  return el;
+})();
+const lbImg = lightbox.querySelector('.lightbox-img');
+const lbCap = lightbox.querySelector('.lightbox-cap');
+let lbLast = null;
+
+function openLightbox(img){
+  lbImg.src = img.currentSrc || img.src;
+  lbImg.alt = img.alt || '';
+  const fig = img.closest('figure');
+  const cap = fig && fig.querySelector('.eng-cap');
+  const sub = fig && fig.querySelector('.eng-sub');
+  lbCap.textContent = cap ? cap.textContent + (sub ? ' — ' + sub.textContent : '') : (img.alt || '');
+  lbLast = document.activeElement;
+  lightbox.classList.add('open');
+  document.body.classList.add('lb-open');
+  lightbox.querySelector('.lightbox-close').focus();
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.classList.remove('lb-open');
+  lbImg.removeAttribute('src');
+  if(lbLast && lbLast.focus) lbLast.focus();
+}
+lightbox.addEventListener('click', e => {
+  if(e.target === lightbox || e.target.closest('.lightbox-close')) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+});
+
+function enableZoom(){
+  document.querySelectorAll('.engraving-frame img, .hero-poster img, .frieze img, .promise img').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role','button');
+    if(!img.getAttribute('aria-label')) img.setAttribute('aria-label','Agrandir : ' + (img.alt || 'gravure'));
+    img.addEventListener('click', () => openLightbox(img));
+    img.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img); }
+    });
+  });
+}
+
 /* ---------- Thème clair / sombre ----------
    Le site est sombre par défaut (« vitrine ») ; data-theme="light" rétablit
    la variante claire. Le choix est mémorisé dans localStorage. */
@@ -321,4 +435,10 @@ if(themeToggle){
   });
 }
 
-renderTiles(); renderCatalogue(); renderPlates(); renderReclames();
+renderTicker();
+renderTiles(); renderCatalogue(); renderPlates(); renderReclames(); renderFeatured();
+enableZoom();
+
+/* Bouton « Imprimer cette page » (feuille de style d'impression dédiée) */
+const printBtn = document.getElementById('printBtn');
+if(printBtn) printBtn.addEventListener('click', () => window.print());

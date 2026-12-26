@@ -21,10 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('maison-theme');if(t==='light'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-category="sniper">
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <div class="ribbon">
   <span>La plus grande maison de commande par correspondance</span><span class="sep">·</span><span>Emballage et transport offerts</span><span class="sep">·</span><span>Livraison partout</span>
@@ -48,7 +50,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="contenu">
   <div class="hero-copy">
     <p class="eyebrow">Rayon des armes — Fusils de sniper</p>
     <h1 class="hero-title">Fusils de sniper</h1>
@@ -59,12 +61,12 @@
     </div>
   </div>
   <figure class="hero-poster">
-    <img src="../assets/Guns page/rifles/springfield.webp" alt="Planche gravée">
+    <img src="../assets/Guns page/rifles/springfield.webp" alt="Planche gravée" width="1000" height="1333" fetchpriority="high" decoding="async">
   </figure>
 </section>
 
 <figure class="frieze">
-  <img src="../assets/sporting-goods-and-guns.webp" alt="">
+  <img src="../assets/sporting-goods-and-guns.webp" alt="" width="1800" height="206" loading="lazy" decoding="async">
 </figure>
 
 <main id="catalogue"></main>
@@ -76,7 +78,7 @@
 </section>
 
 <figure class="promise">
-  <img src="../assets/promise.webp" alt="Notre promesse : nous sommes la maison la moins chère">
+  <img src="../assets/promise.webp" alt="Notre promesse : nous sommes la maison la moins chère" width="610" height="247" loading="lazy" decoding="async">
 </figure>
 
 <footer id="colophon">
@@ -86,6 +88,7 @@
     <div class="foot-line">Comptoir d'armurerie &amp; articles de plein air — Établi en 1977</div>
     <p class="disclaimer">Site créé pour un usage de roleplay sur Garry's Mod (DarkRP). Aucun article présenté n'est réel et aucune vente n'est effectuée.</p>
     <a class="legal-btn" href="../cgu.html">Conditions générales d'utilisation</a>
+    <button class="print-btn" type="button" id="printBtn">Imprimer cette page</button>
   </div>
 </footer>
 <script src="../js/app.js" defer></script>

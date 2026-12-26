@@ -17,10 +17,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('maison-theme');if(t==='light'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="ticker" role="marquee" aria-label="Réclames de la Maison">
+  <div class="ticker-track">
+    <span class="ticker-set">
+      <span class="ticker-item">Le meilleur prix — sans marchandage</span><span class="ticker-dot" aria-hidden="true">✦</span>
+      <span class="ticker-item">Livraison partout, en toute saison</span><span class="ticker-dot" aria-hidden="true">✦</span>
+      <span class="ticker-item">Catalogue gratuit sur simple demande</span><span class="ticker-dot" aria-hidden="true">✦</span>
+      <span class="ticker-item">Armes, habits, provisions &amp; montures</span><span class="ticker-dot" aria-hidden="true">✦</span>
+      <span class="ticker-item">Une sélection éprouvée, pièce par pièce</span><span class="ticker-dot" aria-hidden="true">✦</span>
+      <span class="ticker-item">La route est longue — armez-vous en conséquence</span><span class="ticker-dot" aria-hidden="true">✦</span>
+    </span>
+    <span class="ticker-set" aria-hidden="true">
+      <span class="ticker-item">Le meilleur prix — sans marchandage</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Livraison partout, en toute saison</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Catalogue gratuit sur simple demande</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Armes, habits, provisions &amp; montures</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Une sélection éprouvée, pièce par pièce</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">La route est longue — armez-vous en conséquence</span><span class="ticker-dot">✦</span>
+    </span>
+  </div>
+</div>
 
 <div class="ribbon">
   <span>La plus grande maison de commande par correspondance</span><span class="sep">·</span><span>Emballage et transport offerts</span><span class="sep">·</span><span>Livraison partout</span>
@@ -42,7 +65,7 @@
   </div>
 </header>
 
-<main class="legal-page">
+<main class="legal-page" id="contenu">
   <p class="eyebrow">Informations légales</p>
   <h1>Conditions générales d'utilisation</h1>
   <p class="legal-updated">Dernière mise à jour : 26 décembre 2026</p>
@@ -104,6 +127,7 @@
     <div class="foot-line">Comptoir d'armurerie &amp; articles de plein air — Établi en 1977</div>
     <p class="disclaimer">Site créé pour un usage de roleplay sur Garry's Mod (DarkRP). Aucun article présenté n'est réel et aucune vente n'est effectuée.</p>
     <a class="legal-btn" href="index.html">Retour au catalogue</a>
+    <button class="print-btn" type="button" id="printBtn">Imprimer cette page</button>
   </div>
 </footer>
 

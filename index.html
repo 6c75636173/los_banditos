@@ -21,10 +21,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('maison-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('maison-theme');if(t==='light'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "name":"Los Banditos",
+      "alternateName":"Comptoir d'armurerie Los Banditos",
+      "url":"https://votre-pseudo.github.io/votre-depot/",
+      "logo":"https://votre-pseudo.github.io/votre-depot/assets/favicon.svg",
+      "foundingDate":"1977",
+      "slogan":"Le meilleur prix — sans marchandage",
+      "description":"Catalogue d'armurerie et d'articles de plein air établi en 1977, créé pour un usage de roleplay sur Garry's Mod (DarkRP)."
+    },
+    {
+      "@type":"WebSite",
+      "name":"Los Banditos",
+      "url":"https://votre-pseudo.github.io/votre-depot/",
+      "inLanguage":"fr-FR"
+    }
+  ]
+}
+</script>
 </head>
 <body data-category="all">
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <div class="ribbon">
   <span>La plus grande maison de commande par correspondance</span><span class="sep">·</span><span>Emballage et transport offerts</span><span class="sep">·</span><span>Livraison partout</span>
@@ -48,7 +73,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="contenu">
   <div class="hero-copy">
     <p class="eyebrow">Depuis 1977 · Armurerie &amp; articles de plein air</p>
     <h1 class="hero-title">Le catalogue de la Maison</h1>
@@ -58,38 +83,55 @@
     </div>
   </div>
   <figure class="hero-poster">
-    <img src="assets/12.webp" alt="Planche gravée : la carabine Lancaster">
+    <img src="assets/12.webp" width="600" height="794" fetchpriority="high" decoding="async" alt="Planche gravée : la carabine Lancaster">
   </figure>
 </section>
 
 <figure class="frieze">
-  <img src="assets/sporting-goods-and-guns.webp" alt="Gravure : articles de plein air et munitions">
+  <img src="assets/sporting-goods-and-guns.webp" width="1800" height="206" loading="lazy" decoding="async" alt="Gravure : articles de plein air et munitions">
 </figure>
 
+<nav class="sommaire" aria-label="Sommaire du catalogue">
+  <p class="sommaire-head">Sommaire</p>
+  <ol class="sommaire-list">
+    <li><a href="#rayons"><span class="s-num">I</span><span class="s-body"><span class="s-label">Les rayons</span><span class="s-note">Neuf départements, un seul comptoir.</span></span></a></li>
+    <li><a href="#nouveautes"><span class="s-num">II</span><span class="s-body"><span class="s-label">Pièces à l'honneur</span><span class="s-note">La sélection mise en avant cette saison.</span></span></a></li>
+    <li><a href="#planches"><span class="s-num">III</span><span class="s-body"><span class="s-label">Planches gravées</span><span class="s-note">Gravures tirées de nos catalogues illustrés.</span></span></a></li>
+    <li><a href="#reclames"><span class="s-num">IV</span><span class="s-body"><span class="s-label">Réclames d'époque</span><span class="s-note">Petites annonces et réclames d'antan.</span></span></a></li>
+    <li><a href="#maison"><span class="s-num">V</span><span class="s-body"><span class="s-label">La Maison</span><span class="s-note">Notre histoire, notre savoir-faire, nos engagements.</span></span></a></li>
+  </ol>
+</nav>
+
 <section class="rayons" id="rayons">
-  <header class="section-title"><h2>Choisissez votre rayon</h2></header>
+  <header class="section-title"><h2><span class="sec-num">I</span>Choisissez votre rayon</h2></header>
   <p class="section-sub">Neuf départements, un seul comptoir. Sélectionnez un rayon pour n'afficher que ses articles.</p>
   <div class="tiles" id="categories"></div>
 </section>
 
+<section class="plates-section" id="nouveautes">
+  <header class="section-title"><h2><span class="sec-num">II</span>Pièces à l'honneur</h2></header>
+  <p class="section-sub">Quelques pièces que la Maison met volontiers en avant cette saison.</p>
+  <div class="grid featured-grid" id="featuredGrid"></div>
+</section>
+
 <section class="plates-section" id="planches">
-  <header class="section-title"><h2>Planches gravées</h2></header>
+  <header class="section-title"><h2><span class="sec-num">III</span>Planches gravées</h2></header>
   <p class="section-sub">Extraits de nos catalogues illustrés — gravures sur bois reproduites telles quelles.</p>
   <div class="plates-grid" id="platesGrid"></div>
 </section>
 
 <section class="plates-section" id="reclames">
-  <header class="section-title"><h2>Réclames d'époque</h2></header>
+  <header class="section-title"><h2><span class="sec-num">IV</span>Réclames d'époque</h2></header>
   <p class="section-sub">Petites annonces et réclames parues dans nos catalogues — reproduites telles quelles.</p>
   <div class="reclames-grid" id="reclamesGrid"></div>
 </section>
 
 <figure class="promise">
-  <img src="assets/promise.webp" alt="Notre promesse : nous sommes la maison la moins chère">
+  <img src="assets/promise.webp" width="610" height="247" loading="lazy" decoding="async" alt="Notre promesse : nous sommes la maison la moins chère">
 </figure>
 
 <section class="maison" id="maison">
-  <header class="section-title"><h2>La Maison</h2></header>
+  <header class="section-title"><h2><span class="sec-num">V</span>La Maison</h2></header>
   <p class="section-sub">Depuis 1977, Los Banditos arme, habille et équipe ceux qui vivent loin des grandes villes.</p>
   <div class="maison-grid">
     <article class="maison-card">
@@ -114,6 +156,7 @@
     <div class="foot-line">Comptoir d'armurerie &amp; articles de plein air — Établi en 1977</div>
     <p class="disclaimer">Site créé pour un usage de roleplay sur Garry's Mod (DarkRP). Aucun article présenté n'est réel et aucune vente n'est effectuée.</p>
     <a class="legal-btn" href="cgu.html">Conditions générales d'utilisation</a>
+    <button class="print-btn" type="button" id="printBtn">Imprimer cette page</button>
   </div>
 </footer>
 <script src="js/app.js" defer></script>
