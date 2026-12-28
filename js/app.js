@@ -152,12 +152,6 @@ function renderTiles(){
       <div class="tile-count">${c.items.length} article${c.items.length>1?'s':''}</div>
     </a>`;
   });
-  html += `<a class="tile fiche ${current==='fiche'?'active':''}" href="${pagePrefix}fiche-technique.html">
-      <div class="tile-title">Fiche technique</div>
-      <div class="tile-sep"><i></i></div>
-      <div class="tile-icon">${ICONS.assaut}</div>
-      <div class="tile-count">${weaponCount()} armes</div>
-    </a>`;
   tiles.innerHTML = html;
 }
 

@@ -567,6 +567,24 @@ main{max-width:1240px; margin:0 auto; padding:60px 24px 20px;}
 .maison-card:hover::before, .maison-card:hover::after,
 .engraving:hover .engraving-frame::before, .engraving:hover .engraving-frame::after{opacity:1;}
 
+/* ---------- Appel de pied de page ---------- */
+.cta-final{max-width:1240px; margin:8px auto 0; padding:24px 24px 0; text-align:center;}
+.btn-chasse{
+  cursor:pointer;
+  font-family:var(--font-brand); font-weight:400;
+  font-size:clamp(1.35rem,3.4vw,2.1rem); letter-spacing:.06em; text-transform:uppercase;
+  color:var(--accent-fg); background:var(--accent-bg); border:1px solid var(--accent-bg);
+  padding:24px clamp(30px,10vw,76px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 26px rgba(0,0,0,.3);
+  transition:background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn-chasse:hover{
+  background:var(--accent-bg-h); border-color:var(--accent-bg-h);
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 16px 32px rgba(0,0,0,.36);
+}
+.btn-chasse:active{transform:translateY(0);}
+
 /* ---------- Pied de page ---------- */
 footer{margin-top:64px; border-top:1px solid var(--rule); padding:46px 24px 68px; text-align:center; position:relative;}
 footer::before{
