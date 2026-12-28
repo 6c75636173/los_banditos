@@ -507,6 +507,46 @@ main{max-width:1240px; margin:0 auto; padding:60px 24px 20px;}
 }
 .fiche-note{margin:16px 0 0; text-align:center; font-style:italic; font-size:.85rem; color:var(--ink-soft);}
 
+/* ---------- Page « Chasse » (guide du chasseur) ---------- */
+.chasse{max-width:1240px; margin:0 auto 72px; padding:0 24px; scroll-margin-top:96px;}
+.chasse::after{
+  content:'◆'; display:block; width:170px; margin:48px auto 0;
+  text-align:center; font-family:var(--font-body); font-size:.5rem; line-height:1;
+  color:var(--accent); opacity:.7;
+  background:linear-gradient(90deg,transparent,var(--rule) 22%,transparent 42%,transparent 58%,var(--rule) 78%,transparent) center/100% 1px no-repeat;
+}
+.chasse-intro{max-width:78ch; margin:0 auto;}
+.chasse-intro p{margin:0; text-align:center; font-style:italic; color:var(--ink-soft);}
+
+/* Tableaux du guide (calibres & plombs) */
+.chasse-table-wrap{
+  overflow-x:auto; margin-top:30px;
+  border:1px solid var(--rule); background:var(--surface); box-shadow:var(--sh-1);
+}
+.chasse-table{width:100%; border-collapse:collapse; font-size:.95rem; min-width:600px;}
+.chasse-table thead th{
+  padding:14px 18px; text-align:left; white-space:nowrap;
+  font-family:var(--font-type); font-weight:400; font-size:.63rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule);
+}
+.chasse-table tbody th, .chasse-table tbody td{
+  padding:12px 18px; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule-soft);
+}
+.chasse-table tbody th{font-family:var(--font-display); font-weight:700; color:var(--ink); white-space:nowrap;}
+.chasse-table tbody td{color:var(--ink-soft);}
+.chasse-table tbody td.chasse-gibier{color:var(--ink);}
+.chasse-table tbody tr:last-child th, .chasse-table tbody tr:last-child td{border-bottom:none;}
+.chasse-table tbody tr:hover{background:var(--accent-soft);}
+
+/* Encadré « bon à savoir / verdict » */
+.chasse-note{
+  margin-top:26px; padding:22px 26px;
+  border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--accent-soft);
+}
+.chasse-note h3{font-family:var(--font-display); font-weight:900; font-size:1.08rem; margin-bottom:10px; color:var(--ink);}
+.chasse-note p{margin:0; color:var(--ink-soft); font-style:italic;}
+.chasse-note p + p{margin-top:12px;}
+
 /* ---------- Planches gravées ---------- */
 .plates-section{max-width:1240px; margin:0 auto; padding:20px 24px;}
 .plates-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:34px;}
@@ -570,20 +610,23 @@ main{max-width:1240px; margin:0 auto; padding:60px 24px 20px;}
 /* ---------- Appel de pied de page ---------- */
 .cta-final{max-width:1240px; margin:8px auto 0; padding:24px 24px 0; text-align:center;}
 .btn-chasse{
-  cursor:pointer;
+  display:inline-block; text-decoration:none; cursor:pointer;
   font-family:var(--font-brand); font-weight:400;
-  font-size:clamp(1.35rem,3.4vw,2.1rem); letter-spacing:.06em; text-transform:uppercase;
-  color:var(--accent-fg); background:var(--accent-bg); border:1px solid var(--accent-bg);
-  padding:24px clamp(30px,10vw,76px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 26px rgba(0,0,0,.3);
+  font-size:clamp(1.9rem,5.4vw,3.4rem); line-height:1; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accent-fg); background:var(--accent-bg); border:2px solid var(--accent-bg);
+  padding:clamp(26px,4.4vw,44px) clamp(56px,17vw,160px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18), 0 16px 40px rgba(0,0,0,.36);
   transition:background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .btn-chasse:hover{
   background:var(--accent-bg-h); border-color:var(--accent-bg-h);
-  transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 16px 32px rgba(0,0,0,.36);
+  transform:translateY(-3px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22), 0 24px 52px rgba(0,0,0,.44);
 }
 .btn-chasse:active{transform:translateY(0);}
+.cta-final-note{
+  margin:18px 0 0; font-style:italic; font-size:.9rem; color:var(--ink-soft);
+}
 
 /* ---------- Pied de page ---------- */
 footer{margin-top:64px; border-top:1px solid var(--rule); padding:46px 24px 68px; text-align:center; position:relative;}
