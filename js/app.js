@@ -4,32 +4,26 @@ const ICONS = {};
 Object.keys(IMG).forEach(k => ICONS[k] = `<img src="${IMG[k]}" alt="">`);
 
 const CATS = {
-  assaut:{label:"Fusils d'assaut", single:"Fusil d'assaut", icon:"assaut", items:[
-    ["AK-103",9000,"stock"],["AK-400",9800,"stock"],["AN-94",15500,"limite"],["AR-15",8200,"stock"],
-    ["CZ 805 BREN",11000,"stock"],["FN FAL",10500,"stock"],["F90 MBR",13500,"limite"],["IMI Galil",9600,"stock"],
-    ["HK 416",14000,"commande"],["Kel-Tec RFB",12800,"limite"],["M4A1",8600,"stock"],["M110",16500,"commande"],
-    ["MK18 Mod 1 CQBR",13200,"limite"],["MK18 MOD 1",12900,"limite"],["Remington ACR",14500,"commande"],
-    ["SCAR-L",13800,"stock"],["SCAR-H SSR",17500,"commande"]]},
-  sniper:{label:"Fusils de sniper", single:"Fusil de sniper", icon:"sniper", items:[
-    ["Accuracy International AWM",26000,"commande"],["Barrett M98B",28000,"commande"],["M40A1",17500,"limite"],
-    ["M82A1 CQ",30500,"commande"],["Remington M24A1 SWS",19500,"limite"],["SKS",8000,"stock"]]},
-  shotgun:{label:"Shotgun", single:"Shotgun", icon:"shotgun", items:[
-    ["SPAS-12",5800,"limite"],["Mossberg 500",3600,"stock"],["Mossberg 590",4200,"stock"],["Nova",3400,"stock"],
-    ["Remington M870",3900,"stock"],["TOZ-194M",4600,"commande"],["KS-23",5200,"limite"]]},
-  smg:{label:"Pistolet mitrailleur", single:"Pistolet mitrailleur", icon:"smg", items:[
-    ["B&T MP9",5200,"stock"],["HK MP7",6800,"limite"],["HK UMP45",5600,"stock"],["IMI Uzi",4400,"stock"],
-    ["KRISS Vector",7200,"limite"],["MP5A4",6100,"stock"]]},
-  poing:{label:"Pistolet", single:"Pistolet", icon:"poing", items:[
-    ["Glock 17",1200,"stock"],["Glock 19",1150,"stock"],["Glock 21",1400,"stock"],["Walther P99",1600,"stock"],
-    ["Tokarev TT-33",950,"stock"],["Smith & Wesson 659",1750,"stock"],["SIG P320 M18",2100,"stock"],
-    ["MR-96",1900,"limite"],["MR-73",2400,"limite"],["MK 23",2600,"commande"],["King Cobra",2200,"stock"],
-    ["Kimber Night Warrior",3200,"limite"],["HK USP Match",2800,"stock"],["FNP-45",1950,"stock"],
-    ["FN Five-seveN MK2",2500,"stock"],["Desert Eagle",3900,"limite"],["CZ 75 B",1700,"stock"],
-    ["Colt M45A1",3100,"commande"],["Beretta M9",1500,"stock"]]},
-  munition:{label:"Munition", single:"Munition", icon:"munition", items:[
+  assaut:{label:"Armes d'épaule", single:"Arme d'épaule", icon:"assaut", items:[
+    ["ACR",14500,"stock",10],["AR-15",8200,"stock",10],["CZ 805 BREN",11000,"stock",10],
+    ["F90",13500,"stock",10],["HK 416",14000,"stock",10],["M4A1",8600,"stock",10],
+    ["MK 18",12900,"stock",10],["MK 18 Mod",13200,"stock",10],["Scar H",17500,"stock",10],
+    ["Scar L",13800,"stock",10],["G36",12500,"stock",10]]},
+  sniper:{label:"Fusils de précision", single:"Fusil de précision", icon:"sniper", items:[
+    ["Warface",22000,"limite",2],["M24",19500,"limite",2],["RFB",12800,"limite",2],["M40 A1",17500,"limite",2]]},
+  shotgun:{label:"Fusils à pompe", single:"Fusil à pompe", icon:"shotgun", items:[
+    ["M590",4200,"stock",10],["Nova",3400,"stock",10],["M870",3900,"stock",10]]},
+  smg:{label:"Armes légères", single:"Arme légère", icon:"smg", items:[
+    ["MP5",6100,"stock",10],["MP7",6800,"stock",10],["UMP45",5600,"stock",10]]},
+  poing:{label:"Armes de poing", single:"Arme de poing", icon:"poing", items:[
+    ["Glock 19",1150,"stock",10],["Glock 17",1200,"stock",10],["Colt M45",3100,"stock",9],
+    ["CZ 75",1700,"stock",10],["Five Seven MK2",2500,"stock",10],["FNP 45",1950,"stock",10],
+    ["M9",1500,"stock",10],["MK23",2600,"stock",10],["MR96",1900,"stock",10],
+    ["P320",2100,"stock",10],["P99",1600,"stock",10],["Mr73",2400,"stock",10]]},
+  munition:{label:"Munitions", single:"Munition", icon:"munition", items:[
     ["Boîte de 9mm",180,"stock"],["Boîte de 5.56x45",220,"stock"],["Boîte de 7.62x39",210,"stock"],
     ["Cartouches calibre 12",190,"stock"],["Munitions .50 BMG",650,"limite"]]},
-  vetement:{label:"Vêtement", single:"Vêtement", icon:"vetement", items:[
+  vetement:{label:"Vêtements", single:"Vêtement", icon:"vetement", items:[
     ["Gilet pare-balles",3200,"stock"],["Veste renforcée",2600,"stock"],["Cagoule tactique",450,"stock"],
     ["Gants tactiques",380,"stock"],["Treillis de combat",1400,"stock"]]}
 };
@@ -37,66 +31,44 @@ const CATS = {
 /* ---------- Fiche technique : caractéristiques des armes ----------
    Clé = nom exact de l'arme (cf. CATS). Valeur = [calibre, chargeur, accessoires, origine]. */
 const TECHS = {
-  /* Fusils d'assaut */
-  "AK-103":["7,62 × 39 mm","30 cartouches","Lunette, poignée avant, silencieux","Russie"],
-  "AK-400":["5,45 × 39 mm","30 cartouches","Lunette, silencieux","Russie"],
-  "AN-94":["5,45 × 39 mm","30 cartouches","Lunette, bipied","Russie"],
+  /* Armes d'épaule */
+  "ACR":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","États-Unis"],
   "AR-15":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","États-Unis"],
   "CZ 805 BREN":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","Tchéquie"],
-  "FN FAL":["7,62 × 51 mm","20 cartouches","Lunette, bipied","Belgique"],
-  "F90 MBR":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","Australie"],
-  "IMI Galil":["5,56 × 45 mm","35 cartouches","Lunette, poignée avant","Israël"],
+  "F90":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","Australie"],
   "HK 416":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","Allemagne"],
-  "Kel-Tec RFB":["7,62 × 51 mm","20 cartouches","Lunette, bipied","États-Unis"],
   "M4A1":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","États-Unis"],
-  "M110":["7,62 × 51 mm","20 cartouches","Lunette, bipied, silencieux","États-Unis"],
-  "MK18 Mod 1 CQBR":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","États-Unis"],
-  "MK18 MOD 1":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","États-Unis"],
-  "Remington ACR":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","États-Unis"],
-  "SCAR-L":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","Belgique"],
-  "SCAR-H SSR":["7,62 × 51 mm","20 cartouches","Lunette, bipied, silencieux","Belgique"],
-  /* Fusils de sniper */
-  "Accuracy International AWM":[".338 Lapua Magnum","5 cartouches","Lunette, bipied, silencieux","Royaume-Uni"],
-  "Barrett M98B":[".338 Lapua Magnum","10 cartouches","Lunette, bipied, silencieux","États-Unis"],
-  "M40A1":["7,62 × 51 mm","5 cartouches","Lunette, bipied","États-Unis"],
-  "M82A1 CQ":[".50 BMG","10 cartouches","Lunette, bipied","États-Unis"],
-  "Remington M24A1 SWS":["7,62 × 51 mm","5 cartouches","Lunette, bipied, silencieux","États-Unis"],
-  "SKS":["7,62 × 39 mm","10 cartouches","Lunette","URSS"],
-  /* Shotgun */
-  "SPAS-12":["Calibre 12","8 cartouches","Crosse repliable, lunette","Italie"],
-  "Mossberg 500":["Calibre 12","6 cartouches","Lunette, poignée avant","États-Unis"],
-  "Mossberg 590":["Calibre 12","9 cartouches","Lunette, poignée avant","États-Unis"],
+  "MK 18":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","États-Unis"],
+  "MK 18 Mod":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","États-Unis"],
+  "Scar H":["7,62 × 51 mm","20 cartouches","Lunette, bipied, silencieux","Belgique"],
+  "Scar L":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant, silencieux","Belgique"],
+  "G36":["5,56 × 45 mm","30 cartouches","Lunette, poignée avant","Allemagne"],
+  /* Fusils de précision */
+  "Warface":[".338 Lapua Magnum","5 cartouches","Lunette, bipied, silencieux","États-Unis"],
+  "M24":["7,62 × 51 mm","5 cartouches","Lunette, bipied","États-Unis"],
+  "RFB":["7,62 × 51 mm","20 cartouches","Lunette, bipied","États-Unis"],
+  "M40 A1":["7,62 × 51 mm","5 cartouches","Lunette, bipied","États-Unis"],
+  /* Fusils à pompe */
+  "M590":["Calibre 12","8 cartouches","Lunette, poignée avant","États-Unis"],
   "Nova":["Calibre 12","5 cartouches","Lunette","Italie"],
-  "Remington M870":["Calibre 12","6 cartouches","Lunette, poignée avant","États-Unis"],
-  "TOZ-194M":["Calibre 12","4 cartouches","Lunette","Russie"],
-  "KS-23":["Calibre 23 mm","3 cartouches","Lunette","URSS"],
-  /* Pistolets mitrailleurs */
-  "B&T MP9":["9 × 19 mm","30 cartouches","Silencieux, viseur point rouge","Suisse"],
-  "HK MP7":["4,6 × 30 mm","40 cartouches","Silencieux, viseur point rouge","Allemagne"],
-  "HK UMP45":[".45 ACP","25 cartouches","Silencieux, viseur point rouge","Allemagne"],
-  "IMI Uzi":["9 × 19 mm","32 cartouches","Silencieux, crosse repliable","Israël"],
-  "KRISS Vector":[".45 ACP","25 cartouches","Silencieux, viseur point rouge","États-Unis"],
-  "MP5A4":["9 × 19 mm","30 cartouches","Silencieux, viseur point rouge","Allemagne"],
-  /* Pistolets */
-  "Glock 17":["9 × 19 mm","17 cartouches","Silencieux, viseur","Autriche"],
+  "M870":["Calibre 12","6 cartouches","Lunette, poignée avant","États-Unis"],
+  /* Armes légères */
+  "MP5":["9 × 19 mm","30 cartouches","Silencieux, viseur point rouge","Allemagne"],
+  "MP7":["4,6 × 30 mm","40 cartouches","Silencieux, viseur point rouge","Allemagne"],
+  "UMP45":[".45 ACP","25 cartouches","Silencieux, viseur point rouge","Allemagne"],
+  /* Armes de poing */
   "Glock 19":["9 × 19 mm","15 cartouches","Silencieux, viseur","Autriche"],
-  "Glock 21":[".45 ACP","13 cartouches","Silencieux, viseur","Autriche"],
-  "Walther P99":["9 × 19 mm","15 cartouches","Silencieux, viseur","Allemagne"],
-  "Tokarev TT-33":["7,62 × 25 mm","8 cartouches","—","URSS"],
-  "Smith & Wesson 659":["9 × 19 mm","14 cartouches","Viseur","États-Unis"],
-  "SIG P320 M18":["9 × 19 mm","17 cartouches","Silencieux, viseur","États-Unis"],
-  "MR-96":["9 × 19 mm","15 cartouches","Silencieux, viseur","France"],
-  "MR-73":[".357 Magnum","6 cartouches","—","France"],
-  "MK 23":[".45 ACP","12 cartouches","Silencieux, viseur laser","Allemagne"],
-  "King Cobra":[".357 Magnum","6 cartouches","—","États-Unis"],
-  "Kimber Night Warrior":[".45 ACP","8 cartouches","Silencieux, viseur","États-Unis"],
-  "HK USP Match":[".45 ACP","12 cartouches","Silencieux, viseur","Allemagne"],
-  "FNP-45":[".45 ACP","15 cartouches","Silencieux","Belgique"],
-  "FN Five-seveN MK2":["5,7 × 28 mm","20 cartouches","Silencieux","Belgique"],
-  "Desert Eagle":[".50 AE","7 cartouches","Viseur","États-Unis"],
-  "CZ 75 B":["9 × 19 mm","16 cartouches","Silencieux, viseur","Tchéquie"],
-  "Colt M45A1":[".45 ACP","7 cartouches","Silencieux, viseur","États-Unis"],
-  "Beretta M9":["9 × 19 mm","15 cartouches","Silencieux, viseur","Italie"]
+  "Glock 17":["9 × 19 mm","17 cartouches","Silencieux, viseur","Autriche"],
+  "Colt M45":[".45 ACP","7 cartouches","Silencieux, viseur","États-Unis"],
+  "CZ 75":["9 × 19 mm","16 cartouches","Silencieux, viseur","Tchéquie"],
+  "Five Seven MK2":["5,7 × 28 mm","20 cartouches","Silencieux","Belgique"],
+  "FNP 45":[".45 ACP","15 cartouches","Silencieux","Belgique"],
+  "M9":["9 × 19 mm","15 cartouches","Silencieux, viseur","Italie"],
+  "MK23":[".45 ACP","12 cartouches","Silencieux, viseur laser","Allemagne"],
+  "MR96":["9 × 19 mm","15 cartouches","Silencieux, viseur","France"],
+  "P320":["9 × 19 mm","17 cartouches","Silencieux, viseur","États-Unis"],
+  "P99":["9 × 19 mm","15 cartouches","Silencieux, viseur","Allemagne"],
+  "Mr73":[".357 Magnum","6 cartouches","—","France"]
 };
 const WEAPON_CATS = ['assaut','sniper','shotgun','smg','poing'];
 const weaponCount = () => WEAPON_CATS.reduce((n,k) => n + CATS[k].items.length, 0);
@@ -116,10 +88,8 @@ Object.keys(CATS).forEach(key => {
 /* ---------- Contexte de page ---------- */
 const tiles = document.getElementById('categories');
 const main = document.getElementById('catalogue');
-const platesGrid = document.getElementById('platesGrid');
 const isCategoryPage = document.body.dataset.category !== 'all';
 const pagePrefix = isCategoryPage ? '' : 'pages/';
-const assetPrefix = isCategoryPage ? '../assets/' : 'assets/';
 const homeHref = isCategoryPage ? '../index.html' : 'index.html';
 let current = document.body.dataset.category || 'all';
 if (current !== 'all' && current !== 'fiche' && !CATS[current]) current = 'all';
@@ -319,126 +289,6 @@ function renderFiche(){
   </section>`;
 }
 
-/* ---------- Planches gravées ---------- */
-const PLATES = {
-  all:[
-    ["beginning.webp","La première page du catalogue","Gravure d'ouverture"],
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/lancasteradvert.webp","La carabine Lancaster","Réclame du catalogue"],
-    ["Clothing/header_clothing.webp","Le rayon du vêtement","Gravure d'ouverture"],
-    ["Guns page/ammunition.webp","Les munitions","Catalogue illustré"],
-    ["Guns page/weaponassecories.webp","Accessoires d'armes","Catalogue illustré"],
-    ["Clothing/header_accessories.webp","Accessoires & nouveautés","Gravure d'ouverture"]
-  ],
-  assaut:[
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/lancasteradvert.webp","La carabine Lancaster","Réclame du catalogue"],
-    ["Guns page/no competition.webp","Sans rivale","Réclame du catalogue"],
-    ["Guns page/aboutprices.webp","Nos prix, les plus bas","Réclame du catalogue"]
-  ],
-  sniper:[
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/gun review.webp","Revue de nos armes","Gravure d'époque"],
-    ["Guns page/hesitates.webp","N'hésitez plus","Réclame du catalogue"],
-    ["Guns page/no competition.webp","Sans rivale","Réclame du catalogue"]
-  ],
-  shotgun:[
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/huntingandfishing.webp","Chasse & pêche","Gravure d'ouverture"],
-    ["Guns page/gun review.webp","Revue de nos armes","Gravure d'époque"],
-    ["Guns page/aboutprices.webp","Nos prix, les plus bas","Réclame du catalogue"]
-  ],
-  smg:[
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/gun review.webp","Revue de nos armes","Gravure d'époque"],
-    ["Guns page/weaponassecories.webp","Accessoires d'armes","Catalogue illustré"],
-    ["Guns page/no competition.webp","Sans rivale","Réclame du catalogue"]
-  ],
-  poing:[
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/weaponassecories.webp","Accessoires d'armes","Catalogue illustré"],
-    ["Guns page/gun review.webp","Revue de nos armes","Gravure d'époque"],
-    ["Guns page/aboutprices.webp","Nos prix, les plus bas","Réclame du catalogue"]
-  ],
-  munition:[
-    ["Guns page/ammunition.webp","Les munitions","Catalogue illustré"],
-    ["Guns page/header_weapons.webp","Le rayon des armes","Gravure d'ouverture"],
-    ["Guns page/aboutprices.webp","Nos prix, les plus bas","Réclame du catalogue"],
-    ["Guns page/no competition.webp","Sans rivale","Réclame du catalogue"]
-  ],
-  vetement:[
-    ["Clothing/header_clothing.webp","Le rayon du vêtement","Gravure d'ouverture"],
-    ["Clothing/header_accessories.webp","Accessoires & nouveautés","Gravure d'ouverture"],
-    ["Clothing/header_outfit.webp","Grande tenue d'époque","Gravure d'ouverture"],
-    ["Clothing/coats.webp","Manteaux & paletots","Catalogue illustré"]
-  ],
-  fiche:[
-    ["Guns page/gun review.webp","Revue de nos armes","Gravure d'époque"],
-    ["Guns page/weaponassecories.webp","Accessoires d'armes","Catalogue illustré"],
-    ["Guns page/ammunition.webp","Les munitions","Catalogue illustré"],
-    ["Guns page/no competition.webp","Sans rivale","Réclame du catalogue"]
-  ]
-};
-
-/* ---------- Réclames d'époque ---------- */
-const RECLAMES = [
-  ["Small Ads/palmistry.webp","Chiromancie","Petite annonce"],
-  ["Misc Half Ads/humanhair.webp","Cheveux humains","Réclame"],
-  ["Misc Half Ads/electricbelt.webp","Ceinture électrique","Réclame"],
-  ["Small Ads/toys and games.webp","Jouets & jeux","Petite annonce"],
-  ["Small Ads/boardingschool.webp","Pensionnat","Petite annonce"],
-  ["Small Ads/poem.webp","Un poème","Petite annonce"]
-];
-
-function renderReclames(){
-  const el = document.getElementById('reclamesGrid');
-  if(!el) return;
-  el.innerHTML = RECLAMES.map(([src, cap, sub]) => `
-    <figure class="engraving">
-      <div class="engraving-frame"><img src="${assetPrefix}${src}" alt="${cap}" loading="lazy" decoding="async"></div>
-      <figcaption><span class="eng-cap">${cap}</span><span class="eng-sub">${sub}</span></figcaption>
-    </figure>`).join('');
-}
-
-function renderPlates(){
-  if(!platesGrid) return;
-  const list = PLATES[current] || PLATES.all;
-  platesGrid.innerHTML = list.map(([src, cap, sub]) => `
-    <figure class="engraving">
-      <div class="engraving-frame"><img src="${assetPrefix}${src}" alt="${cap}" loading="lazy" decoding="async"></div>
-      <figcaption><span class="eng-cap">${cap}</span><span class="eng-sub">${sub}</span></figcaption>
-    </figure>`).join('');
-}
-
-/* ---------- Pièces à l'honneur (accueil) ---------- */
-const FEATURED = [
-  {cat:"assaut",  name:"SCAR-H SSR",        note:"L'arme d'épaule la plus demandée du comptoir, pour tenir la distance."},
-  {cat:"poing",   name:"Desert Eagle",      note:"Le pistolet de ceinture qu'on ne présente plus."},
-  {cat:"vetement",name:"Gilet pare-balles", note:"Solide, discret, taillé pour la route."}
-];
-
-function renderFeatured(){
-  const el = document.getElementById('featuredGrid');
-  if(!el) return;
-  el.innerHTML = FEATURED.map(f => {
-    const it = ITEMS.find(i => i.cat === f.cat && i.name === f.name);
-    const c = CATS[f.cat];
-    if(!it || !c) return '';
-    return `
-      <article class="plate">
-        <span class="plate-tag">Réf. ${it.ref}</span>
-        <div class="plate-art">${ICONS[c.icon]}</div>
-        <h3>${it.name}</h3>
-        <p class="plate-sub">${c.label}</p>
-        <p class="featured-note">${f.note}</p>
-        <div class="plate-foot">
-          <span class="price">${fmt(it.price)}</span>
-          <span class="badge ${it.stock}">${stockLabel[it.stock]}</span>
-        </div>
-      </article>`;
-  }).join('');
-}
-
 /* ---------- Visionneuse plein écran (gravures) ---------- */
 const lightbox = (function(){
   const el = document.createElement('div');
@@ -520,7 +370,7 @@ if(themeToggle){
   });
 }
 
-renderTiles(); renderCatalogue(); renderPlates(); renderReclames(); renderFeatured();
+renderTiles(); renderCatalogue();
 enableZoom();
 
 /* Bouton « Imprimer cette page » (feuille de style d'impression dédiée) */
