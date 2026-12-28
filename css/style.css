@@ -31,8 +31,6 @@
   --accent-soft:rgba(201,164,92,.12);
   --fill:#ece3d0;
   --fill-fg:#14110b;
-  --ribbon-bg:#090704;
-  --ribbon-fg:#b9a880;
 
   /* états */
   --ok:#9bb984;        --ok-bg:rgba(155,185,132,.12);
@@ -146,44 +144,6 @@ body.lb-open{overflow:hidden;}
   transition:background .2s, color .2s, border-color .2s, transform .2s;
 }
 .lightbox-close:hover{background:var(--fill); color:var(--fill-fg); border-color:var(--fill); transform:rotate(90deg);}
-
-/* ---------- Bandeau-réclame défilant (manchette) ---------- */
-.ticker{
-  overflow:hidden;
-  background:linear-gradient(180deg,#140f08,#090704);
-  border-top:1px solid var(--accent-soft);
-  border-bottom:1px solid var(--rule-soft);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-}
-.ticker-track{display:flex; width:max-content; animation:ticker-scroll 46s linear infinite;}
-.ticker:hover .ticker-track{animation-play-state:paused;}
-.ticker-set{display:flex; align-items:center;}
-.ticker-item{
-  font-family:var(--font-type); font-size:.68rem; letter-spacing:.22em;
-  text-transform:uppercase; white-space:nowrap; padding:9px 0; color:var(--ribbon-fg);
-}
-.ticker-dot{padding:0 26px; color:var(--accent); font-size:.7rem;}
-@keyframes ticker-scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
-@media (prefers-reduced-motion:reduce){
-  .ticker-track{animation:none;}
-  .ticker-track{justify-content:center;}
-}
-html[data-theme="light"] .ticker{background:linear-gradient(180deg,#2b2012,#1c140b);}
-
-/* ---------- Ruban supérieur ---------- */
-.ribbon{
-  background:var(--ribbon-bg);
-  color:var(--ribbon-fg);
-  font-family:var(--font-type);
-  font-size:.66rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  text-align:center;
-  padding:8px 16px;
-  border-bottom:1px solid var(--rule-soft);
-}
-.ribbon .sep{opacity:.5; margin:0 12px;}
 
 /* ---------- Enseigne ---------- */
 .site-header{
@@ -411,6 +371,11 @@ nav.main-nav a:hover::after{right:0;}
   gap:10px; padding:16px;
 }
 .tile.all .tile-title{font-size:1rem;}
+.tile.fiche{
+  grid-column:1 / -1; border-color:var(--accent-soft);
+  background:linear-gradient(180deg,var(--card),var(--tile-b));
+}
+.tile.fiche .tile-title{font-size:1.05rem; color:var(--accent);}
 
 /* ---------- Catalogue ---------- */
 main{max-width:1240px; margin:0 auto; padding:60px 24px 20px;}
@@ -508,6 +473,39 @@ main{max-width:1240px; margin:0 auto; padding:60px 24px 20px;}
 .badge.limite{color:var(--accent); border-color:var(--accent); background:var(--accent-soft);}
 .badge.commande{color:var(--warn); border-color:var(--warn-line); background:var(--warn-bg);}
 .empty-note{font-style:italic; color:var(--ink-soft); text-align:center; margin:40px 0 0;}
+
+/* ---------- Fiche technique (tableau des armes) ---------- */
+.fiche-dept .dept-blurb{max-width:62ch;}
+.fiche-wrap{
+  overflow-x:auto; border:1px solid var(--rule);
+  background:linear-gradient(180deg,var(--tile-a),var(--tile-b));
+  box-shadow:var(--sh-1);
+}
+.fiche{width:100%; min-width:820px; border-collapse:collapse; font-size:.9rem;}
+.fiche th, .fiche td{
+  text-align:left; padding:11px 15px; vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);
+}
+.fiche thead th{
+  font-family:var(--font-type); font-weight:400; font-size:.63rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); white-space:nowrap;
+  border-bottom:1px solid var(--rule);
+}
+.fiche tbody tr:last-child th, .fiche tbody tr:last-child td{border-bottom:none;}
+.fiche tbody tr:hover{background:var(--accent-soft);}
+.fiche-arme{white-space:nowrap;}
+.fiche-name{display:block; font-family:var(--font-display); font-weight:700; font-size:1rem; line-height:1.15; color:var(--ink);}
+.fiche-ref{display:block; margin-top:2px; font-family:var(--font-type); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.fiche-rayon{color:var(--ink-soft); font-style:italic; white-space:nowrap;}
+.fiche-origine{white-space:nowrap; color:var(--ink-soft);}
+.fiche-cal, .fiche-mag{white-space:nowrap; font-variant-numeric:lining-nums tabular-nums;}
+.fiche-acc{color:var(--ink-soft); min-width:190px;}
+.permis-badge{
+  display:inline-block; padding:3px 8px; white-space:nowrap;
+  font-family:var(--font-type); font-size:.58rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ok); border:1px solid var(--ok); background:var(--ok-bg);
+}
+.fiche-note{margin:16px 0 0; text-align:center; font-style:italic; font-size:.85rem; color:var(--ink-soft);}
 
 /* ---------- Planches gravées ---------- */
 .plates-section{max-width:1240px; margin:0 auto; padding:20px 24px;}
@@ -704,8 +702,6 @@ html[data-theme="light"]{
   --accent-soft:rgba(124,33,20,.07);
   --fill:#241d13;
   --fill-fg:#f7efdc;
-  --ribbon-bg:#241d13;
-  --ribbon-fg:#efe4c9;
 
   --ok:#3f5230;        --ok-bg:rgba(63,82,48,.08);
   --warn:#7a5a1e;      --warn-line:#a8842f;  --warn-bg:rgba(168,132,47,.10);
@@ -761,8 +757,6 @@ html[data-theme="light"] .promise img{
   .hero{padding:40px 16px 30px;}
   .section-title, .section-sub, .tiles, main, .plates-section, .frieze, .promise, .legal-page, .maison, footer{padding-left:16px; padding-right:16px;}
   .sommaire{margin-left:16px; margin-right:16px; padding:20px 18px 22px;}
-  .ribbon{font-size:.57rem;}
-  .ribbon .sep{margin:0 7px;}
   .toolbar{padding:13px;}
   .tool-search, .tool-field{flex:1 1 100%;}
 }
@@ -791,7 +785,7 @@ html[data-theme="light"] .promise img{
     --surface:#fff; --tile-a:#fff; --tile-b:#fff; --plate-a:#fff; --plate-b:#fff;
     --head-a:#fff; --head-b:#fff; --seal-a:#fff; --seal-b:#fff;
     --accent:#000; --accent-bg:#fff; --accent-fg:#000; --accent-soft:transparent;
-    --fill:#fff; --fill-fg:#000; --ribbon-bg:#fff; --ribbon-fg:#000;
+    --fill:#fff; --fill-fg:#000;
     --ok:#333; --ok-bg:transparent; --warn:#333; --warn-line:#333; --warn-bg:transparent;
     --glow:255,255,255; --vignette:255,255,255;
   }
@@ -800,7 +794,7 @@ html[data-theme="light"] .promise img{
   body{color:#000; font-size:11.5pt;}
 
   /* Éléments d'interface à retirer du papier */
-  .ticker, .ribbon, .site-header, .theme-btn, .skip-link,
+  .site-header, .theme-btn, .skip-link,
   .hero-cta, .toolbar, .lightbox, .legal-btn, .print-btn, .sommaire{display:none !important;}
 
   /* Grain, filigrane et ornements d'écran : sans objet sur le papier */
@@ -824,6 +818,13 @@ html[data-theme="light"] .promise img{
     background:#fff !important; border:1px solid #999 !important; box-shadow:none !important;
   }
   .tile::before, .tile::after, .plate::before{display:none !important;}
+
+  /* Fiche technique : le tableau s'imprime en entier, filets gris */
+  .fiche-wrap{overflow:visible !important; background:#fff !important; border:1px solid #999 !important; box-shadow:none !important;}
+  .fiche{min-width:0; font-size:9.5pt;}
+  .fiche th, .fiche td{border-color:#999 !important;}
+  .fiche tbody tr{break-inside:avoid;}
+  .permis-badge{color:#000 !important; border-color:#000 !important; background:#fff !important;}
 
   /* Mises en page compactes */
   main, .hero, .plates-section, .tiles, .section-title, .section-sub,
