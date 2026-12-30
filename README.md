@@ -1,6 +1,8 @@
 # Los Banditos
 
-Catalogue vitrine d'une armurerie fictive — habillé façon catalogue d'époque, *établi en 1977*.
+Catalogue d'une armurerie fictive pour un serveur roleplay Garry's Mod (DarkRP).
+
+En ligne : https://6c75636173.github.io/los_banditos/
 
 Site 100 % statique : HTML / CSS / JavaScript, sans build ni dépendance.
 
@@ -16,14 +18,18 @@ puis ouvrir http://localhost:8080/
 
 Déployable tel quel sur GitHub Pages (branche `main`, dossier racine).
 
+## Modifier un article ou un prix
+
+Tout est dans `js/catalogue.js`. Le nombre d'articles, les prix de départ et la recherche se mettent à jour seuls.
+
 ## Structure
 
-- `index.html` — accueil (rayons, planches gravées, réclames)
-- `pages/` — une page par rayon
-- `css/style.css` — styles (thème sombre par défaut, variante claire)
-- `js/app.js` — données du catalogue + rendu
-- `assets/` — gravures et images (`.webp`)
-- `cgu.html`, `404.html`, `sitemap.xml`, `robots.txt`
+- `index.html` : accueil, sommaire des rayons et recherche
+- `pages/` : une page par rayon, la fiche technique et le guide du chasseur
+- `js/catalogue.js` : données (articles, prix, caractéristiques)
+- `js/app.js` : affichage, recherche, tri, thème
+- `css/style.css` : styles (thèmes clair et sombre, impression)
+- `assets/` : planches, icônes et polices (Besley et Libre Franklin, licence OFL)
 
 ## Note
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://votre-pseudo.github.io/votre-depot/sitemap.xml
+Sitemap: https://6c75636173.github.io/los_banditos/sitemap.xml

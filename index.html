@@ -2,134 +2,82 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Los Banditos — Catalogue de la Maison</title>
-<meta name="description" content="Los Banditos — catalogue d'armurerie et d'articles de plein air établi en 1977. Fusils, carabines, pistolets, munitions et vêtements, livrés à votre porte.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta name="theme-color" content="#0e0c09">
-<link rel="canonical" href="https://votre-pseudo.github.io/votre-depot/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Banditos, catalogue de la Maison</title>
+<meta name="description" content="Catalogue d'armurerie et d'articles de plein air établi en 1977 : fusils, armes de poing, munitions et vêtements, avec prix et disponibilités.">
+<link rel="canonical" href="https://6c75636173.github.io/los_banditos/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Los Banditos">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Los Banditos — Catalogue de la Maison">
-<meta property="og:description" content="Catalogue d'armurerie et d'articles de plein air établi en 1977. Fusils, carabines, pistolets, munitions et vêtements, livrés à votre porte.">
-<meta property="og:image" content="https://votre-pseudo.github.io/votre-depot/assets/partage.jpg">
+<meta property="og:url" content="https://6c75636173.github.io/los_banditos/">
+<meta property="og:title" content="Los Banditos, catalogue de la Maison">
+<meta property="og:description" content="Catalogue d'armurerie et d'articles de plein air établi en 1977 : fusils, armes de poing, munitions et vêtements, avec prix et disponibilités.">
+<meta property="og:image" content="https://6c75636173.github.io/los_banditos/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Los Banditos — Catalogue de la Maison">
-<meta name="twitter:description" content="Catalogue d'armurerie et d'articles de plein air établi en 1977. Fusils, carabines, pistolets, munitions et vêtements.">
-<meta name="twitter:image" content="https://votre-pseudo.github.io/votre-depot/assets/partage.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Vollkorn:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('maison-theme');if(t==='light'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#1f3d2e">
+<link rel="preload" href="assets/polices/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@graph":[
-    {
-      "@type":"Organization",
-      "name":"Los Banditos",
-      "alternateName":"Comptoir d'armurerie Los Banditos",
-      "url":"https://votre-pseudo.github.io/votre-depot/",
-      "logo":"https://votre-pseudo.github.io/votre-depot/assets/favicon.svg",
-      "foundingDate":"1977",
-      "slogan":"Le meilleur prix — sans marchandage",
-      "description":"Catalogue d'armurerie et d'articles de plein air établi en 1977, créé pour un usage de roleplay sur Garry's Mod (DarkRP)."
-    },
-    {
-      "@type":"WebSite",
-      "name":"Los Banditos",
-      "url":"https://votre-pseudo.github.io/votre-depot/",
-      "inLanguage":"fr-FR"
-    }
-  ]
-}
-</script>
+<script>try{var t=localStorage.getItem('maison-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
-<body data-category="all">
-
+<body data-page="accueil" data-racine="">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-seal">LB</span>
-      <span class="brand-text">
-        <span class="name">Los Banditos</span>
-        <span class="sub">Comptoir d'armurerie — établi en 1977</span>
-      </span>
-    </a>
-    <nav class="main-nav">
-      <a href="#rayons">Les rayons</a>
-      <a href="#maison">La Maison</a>
-      <a href="pages/fiche-technique.html">Fiche technique</a>
-    </nav>
-    <button class="theme-btn" id="themeToggle" aria-label="Thème clair / sombre" title="Thème clair / sombre">☾</button>
+    <a class="brand" href="index.html">Los Banditos</a>
+    <p class="brand-sub">Comptoir d'armurerie, établi en 1977</p>
+    <nav class="main-nav" aria-label="Navigation principale"><a href="index.html#maison">La Maison</a><a href="pages/fiche-technique.html">Fiche technique</a><a href="pages/chasse.html">Chasse</a></nav>
+    <button class="theme-btn" id="themeToggle" type="button">Thème sombre</button>
   </div>
 </header>
 
-<section class="hero" id="contenu">
-  <div class="hero-copy">
-    <p class="eyebrow">Depuis 1977 · Armurerie &amp; articles de plein air</p>
-    <h1 class="hero-title">Le catalogue de la Maison</h1>
-    <p class="tagline">Un choix soigneusement établi pour les longues routes et les grands espaces — livré à votre porte, où que vous soyez.</p>
-    <div class="hero-cta">
-      <a class="btn btn-solid" href="#rayons">Parcourir les rayons</a>
-    </div>
+<main id="contenu">
+<div class="accueil">
+  <div class="accueil-titre">
+    <h1>Le catalogue de la Maison</h1>
+    <p class="chapeau">Un choix soigneusement établi pour les longues routes et les grands espaces, livré à votre porte, où que vous soyez.</p>
+    <button class="planche" type="button" data-zoom aria-label="Agrandir la planche : la carabine Lancaster"><img src="assets/planches/lancaster-affiche.webp" width="600" height="794" alt=""></button>
   </div>
-  <figure class="hero-poster">
-    <img src="assets/12.webp" width="600" height="794" fetchpriority="high" decoding="async" alt="Planche gravée : la carabine Lancaster">
-  </figure>
-</section>
+  <section class="sommaire" id="rayons" aria-labelledby="rayonsTitre">
+    <div class="sommaire-tete">
+      <h2 id="rayonsTitre">Les rayons</h2>
+      <label class="recherche"><span class="sr-only">Chercher un article ou une référence</span><input type="search" id="recherche" placeholder="Nom ou référence" autocomplete="off"></label>
+    </div>
+    <p class="sr-only" id="resultatsLive" role="status"></p>
+    <div id="sommaire"><noscript><p>Le catalogue a besoin de JavaScript pour afficher les articles.</p></noscript></div>
+  </section>
+</div>
 
-<section class="rayons" id="rayons">
-  <header class="section-title"><h2>Choisissez votre rayon</h2></header>
-  <p class="section-sub">Sept départements, un seul comptoir. Sélectionnez un rayon pour n'afficher que ses articles.</p>
-  <div class="tiles" id="categories"></div>
-</section>
-
-<figure class="promise">
-  <img src="assets/promise.webp" width="610" height="247" loading="lazy" decoding="async" alt="Notre promesse : nous sommes la maison la moins chère">
-</figure>
+<div class="frise"><img src="assets/planches/frise.webp" width="1800" height="206" alt="Gravure : fusils, munitions et articles de plein air" loading="lazy"></div>
 
 <section class="maison" id="maison">
-  <header class="section-title"><h2>La Maison</h2></header>
-  <p class="section-sub">Depuis 1977, Los Banditos arme, habille et équipe ceux qui vivent loin des grandes villes.</p>
-  <div class="maison-grid">
-    <article class="maison-card">
-      <h3>Notre histoire</h3>
-      <p>Partie d'un simple comptoir de colportage, la bande a bâti sa réputation sur la route : une arme juste, un habit solide et une parole tenue. De génération en génération, le catalogue s'est étendu sans jamais rien céder sur la qualité.</p>
-    </article>
-    <article class="maison-card">
-      <h3>Notre savoir-faire</h3>
-      <p>Chaque pièce est choisie, éprouvée et garante de durer. Nous privilégions les mécanismes robustes, les cuirs épais et les tissus qui tiennent la saison — pour le travail comme pour les longs voyages.</p>
-    </article>
-    <article class="maison-card">
-      <h3>Nos engagements</h3>
-      <p>Emballage et transport offerts, livraison partout, et le meilleur prix sans marchandage. Ce que le catalogue annonce, la Maison le tient.</p>
-    </article>
+  <div class="maison-titre">
+    <h2>La Maison</h2>
+    <p class="chapeau">Depuis 1977, Los Banditos arme, habille et équipe ceux qui vivent loin des grandes villes.</p>
+    <button class="planche planche-large" type="button" data-zoom aria-label="Agrandir la planche : nous sommes la maison la moins chère"><img src="assets/planches/promesse.webp" width="610" height="247" alt=""></button>
+  </div>
+  <div class="maison-texte">
+    <h3>Notre histoire</h3>
+    <p>Partie d'un simple comptoir de colportage, la bande a bâti sa réputation sur la route&nbsp;: une arme juste, un habit solide et une parole tenue. Le catalogue s'est étendu depuis, sans rien céder sur la qualité.</p>
+    <h3>Notre savoir-faire</h3>
+    <p>Chaque pièce est choisie et éprouvée avant d'entrer au catalogue. Nous privilégions les mécanismes robustes, les cuirs épais et les tissus qui tiennent la saison.</p>
+    <h3>Nos engagements</h3>
+    <p>Emballage et transport offerts, livraison partout, et le meilleur prix sans marchandage.</p>
   </div>
 </section>
+</main>
 
-<section class="cta-final">
-  <a class="btn-chasse" href="pages/chasse.html">Chasse</a>
-  <p class="cta-final-note">Le guide du chasseur — calibres, plombs et gibier.</p>
-</section>
-
-<footer id="colophon">
-  <figure class="frieze">
-    <img src="assets/sporting-goods-and-guns.webp" width="1800" height="206" loading="lazy" decoding="async" alt="Gravure : articles de plein air et munitions">
-  </figure>
+<footer class="site-footer">
   <div class="footer-inner">
-    <div class="foot-brand">Los Banditos</div>
-    <div class="foot-rule"></div>
-    <div class="foot-line">Comptoir d'armurerie &amp; articles de plein air — Établi en 1977</div>
+    <p class="foot-brand">Los Banditos</p>
     <p class="disclaimer">Site créé pour un usage de roleplay sur Garry's Mod (DarkRP). Aucun article présenté n'est réel et aucune vente n'est effectuée.</p>
-    <a class="legal-btn" href="cgu.html">Conditions générales d'utilisation</a>
-    <button class="print-btn" type="button" id="printBtn">Imprimer cette page</button>
+    <p class="foot-links"><a href="index.html">Catalogue</a><a href="cgu.html">Conditions générales d'utilisation</a></p>
   </div>
 </footer>
+<script src="js/catalogue.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>
