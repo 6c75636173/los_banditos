@@ -1,12 +1,17 @@
 # Los Banditos
 
-Catalogue d'une armurerie fictive pour un serveur roleplay Garry's Mod (DarkRP).
+Catalogue d'une armurerie **fictive**, créé pour un serveur roleplay Garry's Mod (DarkRP).
 
-En ligne : https://6c75636173.github.io/los_banditos/
+![Los Banditos : un raton laveur masqué, et la mention « site fictif »](assets/partage.jpg)
+
+[Voir le site](https://6c75636173.github.io/los_banditos/)
+
+> [!IMPORTANT]
+> Aucun article n'est réel, rien n'est à vendre. Chaque page le dit dans un bandeau et porte une balise `noindex`, pour ne pas sortir dans Google comme une vraie armurerie. Gardez les deux sur toute nouvelle page.
 
 Site 100 % statique : HTML / CSS / JavaScript, sans build ni dépendance.
 
-## Voir le site
+## Lancer le site chez soi
 
 Ouvrir `index.html` dans un navigateur, ou servir le dossier :
 
@@ -30,8 +35,6 @@ Tout est dans `js/catalogue.js`. Le nombre d'articles, les prix de départ et la
 - `js/chasse.js` : guide du chasseur (gibier du Tennessee, munitions, portées)
 - `js/app.js` : affichage, recherche, tri, thème
 - `css/style.css` : styles (thèmes clair et sombre, impression)
-- `assets/` : planches, icônes et polices (Besley et Libre Franklin, licence OFL)
-
-## Note
-
-Projet purement fictionnel : aucun article présenté n'est réel et aucune vente n'est effectuée.
+- `assets/planches/` : affiches et gravures, dessinées pour le site
+- `assets/icones/`, `assets/polices/` : icônes des rayons, polices Besley et Libre Franklin (licence OFL)
+- `assets/partage.jpg` : image affichée quand on partage un lien, sur Discord par exemple

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://6c75636173.github.io/los_banditos/sitemap.xml

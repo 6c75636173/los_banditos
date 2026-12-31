@@ -49,6 +49,9 @@ a{color:var(--lien); text-underline-offset:.2em; text-decoration-thickness:1px;}
 .skip-link:focus{top:8px;}
 main{max-width:1280px; margin:0 auto; padding:0 var(--marge);}
 
+/* ---------- Bandeau « site fictif » ---------- */
+.bandeau{padding:7px var(--marge); background:#17211b; color:#eceee6; font-size:.88rem; line-height:1.4; text-align:center; text-wrap:balance;}
+
 /* ---------- En-tête ---------- */
 .site-header{background:var(--vert); color:var(--sur-vert);}
 .header-inner{max-width:1280px; margin:0 auto; padding:16px var(--marge); display:flex; align-items:baseline; gap:6px 18px; flex-wrap:wrap;}
@@ -75,10 +78,13 @@ main{max-width:1280px; margin:0 auto; padding:0 var(--marge);}
 .icone{filter:brightness(0); opacity:.85;}
 html[data-theme="dark"] :is(.planche img, .frise img){filter:invert(1); mix-blend-mode:screen; opacity:.88;}
 html[data-theme="dark"] .icone{filter:brightness(0) invert(1); mix-blend-mode:normal;}
-.visionneuse{border:0; padding:0; max-width:96vw; max-height:96vh; background:#fff;}
+/* L'affiche d'accueil a sa version de nuit : inversé, le raton laveur perdrait son masque. */
+.nuit, html[data-theme="dark"] .jour{display:none;}
+html[data-theme="dark"] .planche .nuit{display:block; filter:none;}
+.visionneuse{border:0; padding:52px 8px 8px; max-width:96vw; max-height:96vh; background:#fff;}
 .visionneuse::backdrop{background:rgba(10,18,13,.82);}
-.visionneuse img{max-height:94vh; max-width:94vw; width:auto; min-height:min(60vh,500px); object-fit:contain;}
-.visionneuse .btn{position:absolute; top:10px; right:10px;}
+.visionneuse img{max-height:calc(94vh - 60px); max-width:calc(96vw - 16px); width:auto; object-fit:contain;}
+.visionneuse .btn{position:absolute; top:8px; right:8px; padding:6px 14px;}
 
 /* ---------- Accueil ---------- */
 .accueil{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,6vw,84px); padding:44px 0 52px;}
@@ -149,8 +155,9 @@ html[data-theme="dark"] .icone{filter:brightness(0) invert(1); mix-blend-mode:no
 .chasse-tete{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:clamp(24px,5vw,72px); align-items:end; border-bottom:3px solid var(--encre);}
 .chasse-tete > div:first-child{padding:48px 0 44px; align-self:center;}
 .chasse-tete .chapeau{margin-top:16px;}
+.chasse-image{padding-top:22px;}
 .chasse-image img{width:100%; mix-blend-mode:multiply;}
-html[data-theme="dark"] .chasse-image img{filter:invert(1); mix-blend-mode:screen; opacity:.88;}
+html[data-theme="dark"] .chasse-image img{mix-blend-mode:normal; opacity:.92;}
 .chasse section{padding-top:60px;}
 .chasse section > h2{font-size:clamp(1.5rem,2.6vw,2rem);}
 .chasse section > .chapeau{margin:10px 0 24px; max-width:66ch;}
@@ -250,6 +257,7 @@ html[data-theme="dark"] .gibiers [aria-pressed="true"]{background:var(--vert);}
   .footer-inner{grid-template-columns:1fr;}
 }
 @media (max-width:640px){
+  .frise img{height:92px; object-fit:cover; object-position:57% 50%;}
   .chasse-tete{grid-template-columns:minmax(0,1fr);}
   .chasse-tete > div:first-child{padding-bottom:4px;}
   .chasse-image{max-width:270px; margin:0 auto;}
@@ -321,6 +329,7 @@ html[data-theme="dark"] .gibiers [aria-pressed="true"]{background:var(--vert);}
   body{font-size:10.5pt;}
   .main-nav, .theme-btn, .rayons-nav, .lien-btn, .recherche, .skip-link, .foot-links, .rayon-planche, .choix-section, .chasse-image{display:none !important;}
   .rayon{display:block; padding-bottom:20px;}
+  .bandeau{padding:0 0 10px; background:none; color:#000; text-align:left;}
   .header-inner, main, .footer-inner{padding-left:0; padding-right:0;}
   .rayon-tete{padding:14px 0;}
   .table th, .table td{padding-top:6px; padding-bottom:6px;}
@@ -338,4 +347,6 @@ html[data-theme="dark"] .gibiers [aria-pressed="true"]{background:var(--vert);}
   .portee-axe, .portee-axe i{print-color-adjust:exact; -webkit-print-color-adjust:exact;}
   .table [aria-sort] button::after{display:none;}
   html[data-theme="dark"] :is(.planche img, .frise img, .icone){filter:none; mix-blend-mode:normal; opacity:1;}
+  html[data-theme="dark"] .planche .jour{display:block;}
+  html[data-theme="dark"] .planche .nuit{display:none;}
 }
