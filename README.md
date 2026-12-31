@@ -27,6 +27,7 @@ Tout est dans `js/catalogue.js`. Le nombre d'articles, les prix de départ et la
 - `index.html` : accueil, sommaire des rayons et recherche
 - `pages/` : une page par rayon, la fiche technique et le guide du chasseur
 - `js/catalogue.js` : données (articles, prix, caractéristiques)
+- `js/chasse.js` : conseils par gibier de la page Chasse
 - `js/app.js` : affichage, recherche, tri, thème
 - `css/style.css` : styles (thèmes clair et sombre, impression)
 - `assets/` : planches, icônes et polices (Besley et Libre Franklin, licence OFL)

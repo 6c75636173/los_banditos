@@ -9,17 +9,22 @@ const DISPO = {stock:'En stock', limite:'Stock limité', commande:'Sur commande'
 const $ = id => document.getElementById(id);
 const prix = n => n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0') + '\u00a0$';
 const pluriel = (n, mot) => n + '\u00a0' + mot + (n > 1 ? 's' : '');
+const compact = s => sansAccent(s).replace(/[\s\-.,×]/g, m => m === '×' ? 'x' : '');
 const lien = cat => RACINE + 'pages/' + cat + '.html';
 const sansAccent = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const echap = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* Liste à plat, avec références attribuées dans l'ordre du catalogue */
 let numero = 100;
-const ARTICLES = Object.keys(CATS).flatMap(cat => CATS[cat].items.map(([nom, montant, dispo]) => {
+const ARTICLES = Object.keys(CATS).flatMap(cat => CATS[cat].items.map(([nom, montant, dispo, ref]) => {
   const t = TECHS[nom] || [];
-  return {cat, nom, prix:montant, dispo, ref:String(numero++).padStart(4,'0'),
+  return {cat, nom, prix:montant, dispo, ref:ref || String(numero++).padStart(4,'0'),
           calibre:t[0], chargeur:t[1], accessoires:t[2], origine:t[3]};
 }));
+window.LB = {ARTICLES, prix, lien};
+ARTICLES.filter(a => CALIBRES[a.nom]).forEach(a => {
+  a.pour = ARTICLES.filter(x => x.calibre === CALIBRES[a.nom]).map(x => x.nom).join(', ') || 'Aucune au catalogue';
+});
 const duRayon = cat => ARTICLES.filter(a => a.cat === cat);
 
 const icone = cat => `<img class="icone" src="${RACINE}assets/icones/${cat}.png" alt="">`;
@@ -38,10 +43,10 @@ function sommaire(){
   return `<ul class="som-liste">${lignes}</ul>`;
 }
 function resultats(q){
-  const cle = sansAccent(q);
-  const l = ARTICLES.filter(a => sansAccent(a.nom + ' ' + a.ref + ' ' + CATS[a.cat].label).includes(cle));
+  const cle = compact(q);
+  const l = ARTICLES.filter(a => [a.nom, a.ref, CATS[a.cat].label, CATS[a.cat].single, a.calibre || ''].some(x => compact(x).includes(cle)));
   $('resultatsLive').textContent = l.length ? pluriel(l.length,'résultat') : 'Aucun résultat';
-  if(!l.length) return `<p class="vide">Aucun article pour «&nbsp;${echap(q)}&nbsp;». Essayez un nom d'arme (M4A1) ou une référence (0105).</p>`;
+  if(!l.length) return `<p class="vide">Aucun article pour «&nbsp;${echap(q)}&nbsp;». Essayez un nom (M4A1), une référence (0105) ou un calibre (.45 ACP).</p>`;
   return `<ul class="som-liste som-resultats">${l.map(a => `<li><a href="${lien(a.cat)}#ref-${a.ref}">
       <span class="som-ref">${a.ref}</span>
       <span class="som-nom">${a.nom}</span>
@@ -72,6 +77,7 @@ if($('tarif') && CATS[PAGE]){
   const arme = ARMES.includes(PAGE);
   const cols = [['ref','Réf.'],['nom','Article']]
     .concat(arme ? [['calibre','Calibre'],['chargeur','Chargeur']] : [])
+    .concat(PAGE === 'munition' ? [['pour','Armes compatibles']] : [])
     .concat([['dispo','Disponibilité'],['prix','Prix']]);
   const tri = {col:'ref', sens:1};
   const cellule = (a, c) => c === 'prix' ? prix(a.prix) : c === 'dispo' ? dispo(a.dispo) : (a[c] || '');

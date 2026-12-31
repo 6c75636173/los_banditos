@@ -6,7 +6,8 @@
    Disponibilité : "stock" (en stock), "limite" (stock limité),
                    "commande" (sur commande)
    Les références sont attribuées dans l'ordre de la liste, à partir de
-   0100 : ajouter un article au milieu décale les références suivantes.
+   0100. Pour ajouter un article sans décaler les autres, donnez-lui la
+   prochaine référence libre en 4e valeur : ["Nom", 200, "stock", "0149"].
    ============================================================ */
 const CATS = {
   assaut:{label:"Armes d'épaule", single:"Arme d'épaule", items:[
@@ -27,7 +28,9 @@ const CATS = {
     ["P320",2100,"stock"],["P99",1600,"stock"],["Mr73",2400,"stock"]]},
   munition:{label:"Munitions", single:"Munition", items:[
     ["Boîte de 9mm",180,"stock"],["Boîte de 5.56x45",220,"stock"],["Boîte de 7.62x39",210,"stock"],
-    ["Cartouches calibre 12",190,"stock"],["Munitions .50 BMG",650,"limite"]]},
+    ["Cartouches calibre 12",190,"stock"],["Munitions .50 BMG",650,"limite"],
+    ["Boîte de .45 ACP",200,"stock","0143"],["Boîte de 7.62x51",260,"stock","0144"],["Boîte de .357 Magnum",210,"stock","0145"],
+    ["Boîte de 5.7x28",240,"stock","0146"],["Boîte de 4.6x30",250,"stock","0147"],["Boîte de .338 Lapua Magnum",480,"limite","0148"]]},
   vetement:{label:"Vêtements", single:"Vêtement", items:[
     ["Gilet pare-balles",3200,"stock"],["Veste renforcée",2600,"stock"],["Cagoule tactique",450,"stock"],
     ["Gants tactiques",380,"stock"],["Treillis de combat",1400,"stock"]]}
@@ -74,4 +77,20 @@ const TECHS = {
   "P320":["9 × 19 mm","17 cartouches","Silencieux, viseur","États-Unis"],
   "P99":["9 × 19 mm","15 cartouches","Silencieux, viseur","Allemagne"],
   "Mr73":[".357 Magnum","6 cartouches","—","France"]
+};
+
+/* Calibre de chaque munition, écrit comme dans TECHS : sert à afficher
+   les armes compatibles dans le rayon Munitions. */
+const CALIBRES = {
+  "Boîte de 9mm":"9 × 19 mm",
+  "Boîte de 5.56x45":"5,56 × 45 mm",
+  "Boîte de 7.62x39":"7,62 × 39 mm",
+  "Cartouches calibre 12":"Calibre 12",
+  "Munitions .50 BMG":".50 BMG",
+  "Boîte de .45 ACP":".45 ACP",
+  "Boîte de 7.62x51":"7,62 × 51 mm",
+  "Boîte de .357 Magnum":".357 Magnum",
+  "Boîte de 5.7x28":"5,7 × 28 mm",
+  "Boîte de 4.6x30":"4,6 × 30 mm",
+  "Boîte de .338 Lapua Magnum":".338 Lapua Magnum"
 };
