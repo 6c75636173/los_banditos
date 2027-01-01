@@ -35,6 +35,6 @@ Tout est dans `js/catalogue.js`. Le nombre d'articles, les prix de départ et la
 - `js/chasse.js` : guide du chasseur (gibier du Tennessee, munitions, portées)
 - `js/app.js` : affichage, recherche, tri, thème
 - `css/style.css` : styles (thèmes clair et sombre, impression)
-- `assets/planches/` : affiches et gravures, dessinées pour le site
+- `assets/planches/` : affiches et gravures dessinées pour le site, sauf `cerf.webp` et `frise.webp`, tirées de *Red Dead Redemption 2* (Rockstar Games)
 - `assets/icones/`, `assets/polices/` : icônes des rayons, polices Besley et Libre Franklin (licence OFL)
 - `assets/partage.jpg` : image affichée quand on partage un lien, sur Discord par exemple

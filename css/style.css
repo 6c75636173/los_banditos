@@ -155,9 +155,8 @@ html[data-theme="dark"] .planche .nuit{display:block; filter:none;}
 .chasse-tete{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:clamp(24px,5vw,72px); align-items:end; border-bottom:3px solid var(--encre);}
 .chasse-tete > div:first-child{padding:48px 0 44px; align-self:center;}
 .chasse-tete .chapeau{margin-top:16px;}
-.chasse-image{padding-top:22px;}
 .chasse-image img{width:100%; mix-blend-mode:multiply;}
-html[data-theme="dark"] .chasse-image img{mix-blend-mode:normal; opacity:.92;}
+html[data-theme="dark"] .chasse-image img{filter:invert(1); mix-blend-mode:screen; opacity:.88;}
 .chasse section{padding-top:60px;}
 .chasse section > h2{font-size:clamp(1.5rem,2.6vw,2rem);}
 .chasse section > .chapeau{margin:10px 0 24px; max-width:66ch;}
